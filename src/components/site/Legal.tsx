@@ -5,7 +5,7 @@ const disclaimer = [
   "All tools and software provided on this website are for EDUCATIONAL PURPOSES ONLY.",
   "These tools are designed to be used in ISOLATED ENVIRONMENTS (such as virtual machines, lab environments, or personal testing devices) for research, learning, and security testing.",
   "The user assumes full responsibility for how they use these tools. Misuse, unauthorized access, or illegal activities are strictly prohibited and are the sole responsibility of the user.",
-  "Tools Labs is NOT responsible for any damage, legal consequences, or harm caused by the misuse of these tools.",
+  "Luma Labs is NOT responsible for any damage, legal consequences, or harm caused by the misuse of these tools.",
   "Always comply with local laws and regulations. Use responsibly.",
 ];
 

@@ -33,10 +33,10 @@ export function Navbar() {
         <a href="#home" className="flex items-center gap-2">
           <Zap className="size-5 text-primary" />
           <span
-            data-text="TOOLS LABS"
+            data-text="LUMA LABS"
             className="glitch font-display text-sm font-bold tracking-[0.2em] text-neon sm:text-base"
           >
-            TOOLS LABS
+            LUMA LABS
           </span>
         </a>
 

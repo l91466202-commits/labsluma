@@ -9,9 +9,9 @@ import { Legal } from "@/components/site/Legal";
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
 
-const title = "Tools Labs — Building Digital Weapons. Rooted in Faith.";
+const title = "Luma Labs — Building Digital Weapons. Rooted in Faith.";
 const description =
-  "Tools Labs is a cyberpunk technology studio for the Muslim community: automation AI, security tools, 3000+ modules and custom web development.";
+  "Luma Labs is a cyberpunk technology studio for the Muslim community: automation AI, security tools, 3000+ modules and custom web development.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
