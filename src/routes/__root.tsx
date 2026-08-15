@@ -79,10 +79,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Tools Labs" },
+      { title: "Luma Labs" },
       { name: "description", content: "Building digital weapons. Rooted in faith." },
-      { name: "author", content: "Tools Labs" },
-      { property: "og:title", content: "Tools Labs" },
+      { name: "author", content: "Luma Labs" },
+      { property: "og:title", content: "Luma Labs" },
       { property: "og:description", content: "Building digital weapons. Rooted in faith." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

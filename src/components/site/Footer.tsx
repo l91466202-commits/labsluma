@@ -18,7 +18,7 @@ export function Footer() {
             <div className="flex items-center gap-2">
               <Zap className="size-5 text-primary" />
               <span className="font-display text-base font-bold tracking-[0.2em] text-neon">
-                TOOLS LABS
+                LUMA LABS
               </span>
             </div>
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">
@@ -76,7 +76,7 @@ export function Footer() {
         </p>
 
         <div className="mt-6 flex flex-col items-center justify-between gap-2 border-t border-border/60 pt-6 text-xs text-muted-foreground sm:flex-row">
-          <p>© 2025 Tools Labs. All rights reserved.</p>
+          <p>© 2025 Luma Labs. All rights reserved.</p>
           <p>Made with ❤️ in the digital realm</p>
         </div>
       </div>

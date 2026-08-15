@@ -69,7 +69,7 @@ export function Hero() {
 
       <div className="relative mx-auto w-full max-w-5xl text-center">
         <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-primary">
-          <Terminal className="size-3" /> Tools Labs // Digital Studio
+          <Terminal className="size-3" /> Luma Labs // Digital Studio
         </span>
 
         <h1 className="mt-8 font-display text-3xl font-black leading-tight sm:text-5xl lg:text-6xl">

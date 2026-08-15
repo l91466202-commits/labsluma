@@ -146,7 +146,7 @@ export const reviews: Review[] = [
   {
     name: "Ahmed Al-Fahd",
     location: "Riyadh, Saudi Arabia",
-    text: "Tools Labs delivered exactly what we needed. The Nex AI automation transformed our workflow. We went from 10 hours of manual work to just 2 hours. Highly recommended!",
+    text: "Luma Labs delivered exactly what we needed. The Nex AI automation transformed our workflow. We went from 10 hours of manual work to just 2 hours. Highly recommended!",
     product: "Nex AI Automation",
     date: "Mar 2025",
   },
@@ -174,7 +174,7 @@ export const reviews: Review[] = [
   {
     name: "Omar Al-Qahtani",
     location: "Doha, Qatar",
-    text: "The Web Development service from Tools Labs is outstanding. They built us a stunning website in just 2 weeks. The quality is beyond what we expected.",
+    text: "The Web Development service from Luma Labs is outstanding. They built us a stunning website in just 2 weeks. The quality is beyond what we expected.",
     product: "Web Development",
     date: "Jan 2025",
   },
