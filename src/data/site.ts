@@ -116,7 +116,7 @@ export const webDev: Product = {
   offer: 300,
   badge: "🔥 LIMITED OFFER",
   description: "Modern, fast, and responsive websites and web applications.",
-  features: ["React & Next.js", "Firebase backend", "Tailwind CSS", "Deployment included"],
+  features: ["React & Next.js", "Firebase backend", "Tailwind CSS"],
   reviews: "20+ projects",
   rating: 5.0,
 };
