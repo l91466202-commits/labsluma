@@ -33,8 +33,7 @@ export function Navbar() {
         <a href="#home" className="flex items-center gap-2">
           <Zap className="size-5 text-primary" />
           <span
-            data-text="LUMA LABS"
-            className="glitch font-display text-sm font-bold tracking-[0.2em] text-neon sm:text-base"
+            className="font-display text-sm font-semibold tracking-[0.14em] text-neon sm:text-base"
           >
             LUMA LABS
           </span>
@@ -45,7 +44,7 @@ export function Navbar() {
             <li key={l.href}>
               <a
                 href={l.href}
-                className="font-mono text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:text-primary"
+                className="label-mono text-muted-foreground transition-colors hover:text-primary"
               >
                 {l.label}
               </a>
@@ -56,7 +55,7 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           <a
             href="#products"
-            className="hidden rounded-md border border-primary/60 bg-primary/10 px-4 py-2 font-mono text-xs uppercase tracking-widest text-primary transition-all hover:glow-cyan hover:bg-primary/20 sm:inline-block"
+            className="hidden rounded-md border border-primary/60 bg-primary/10 px-4 py-2 label-mono text-primary transition-all hover:glow-cyan hover:bg-primary/20 sm:inline-block"
           >
             Get Started
           </a>
@@ -81,7 +80,7 @@ export function Navbar() {
               <a
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="block border-l-2 border-primary/30 py-2 pl-3 font-mono text-sm uppercase tracking-widest text-muted-foreground transition-all hover:border-accent hover:pl-5 hover:text-primary"
+                className="block border-l-2 border-primary/30 py-2 pl-3 label-mono text-muted-foreground transition-all hover:border-accent hover:pl-5 hover:text-primary"
               >
                 {l.label}
               </a>
