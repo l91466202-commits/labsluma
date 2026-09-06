@@ -61,7 +61,7 @@ export function Products() {
   return (
     <Section
       id="products"
-      title="⚡ Digital Arsenal"
+      title="Digital Arsenal"
       subtitle="Premium tools for the modern digital warrior."
     >
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -77,7 +77,7 @@ export function Automation() {
   return (
     <Section
       id="automation"
-      title="🤖 Automation AI"
+      title="Automation AI"
       subtitle="Intelligent agents for your digital world."
       className="border-y border-accent/10"
     >
@@ -94,7 +94,7 @@ export function WebDevelopment() {
   return (
     <Section
       id="webdev"
-      title="💻 Web Development"
+      title="Web Development"
       subtitle="Custom websites and web apps crafted for your needs."
     >
       <div className="mx-auto max-w-md">

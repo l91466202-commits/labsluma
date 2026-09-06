@@ -36,7 +36,7 @@ export function Stats() {
   return (
     <Section
       id="stats"
-      title="⚡ By The Numbers"
+      title="By The Numbers"
       subtitle="The impact we've made so far."
       className="border-y border-primary/10"
     >

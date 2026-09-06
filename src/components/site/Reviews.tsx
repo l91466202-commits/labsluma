@@ -54,7 +54,7 @@ export function Reviews() {
   return (
     <Section
       id="reviews"
-      title="⭐ What Our Clients Say"
+      title="What Our Clients Say"
       subtitle="Real reviews from real people who trusted us."
     >
       <div className="relative -mx-4 overflow-hidden sm:-mx-6">

@@ -25,7 +25,7 @@ export function Contact() {
   return (
     <Section
       id="contact"
-      title="📡 Connect With Us"
+      title="Connect With Us"
       subtitle="Reach out for inquiries, collaborations, or support."
       className="border-t border-primary/10"
     >

@@ -5,7 +5,7 @@ export function Comparison() {
   return (
     <Section
       id="compare"
-      title="📊 Compare & Save"
+      title="Compare & Save"
       subtitle="Every tool, every price — full transparency."
       className="border-y border-primary/10"
     >
