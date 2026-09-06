@@ -27,7 +27,7 @@ function ReviewCard({ r }: { r: Review }) {
         </div>
         <div className="min-w-0">
           <div className="flex items-center gap-1.5">
-            <h3 className="truncate font-display text-sm font-bold">{r.name}</h3>
+            <h3 className="truncate font-display text-sm font-semibold">{r.name}</h3>
             <ShieldCheck className="size-4 shrink-0 text-primary" />
           </div>
           <p className="flex items-center gap-1 text-[11px] text-muted-foreground">
@@ -41,7 +41,7 @@ function ReviewCard({ r }: { r: Review }) {
       <p className="text-sm leading-relaxed text-muted-foreground">"{r.text}"</p>
 
       <div className="mt-auto flex items-center justify-between border-t border-border/60 pt-3">
-        <span className="rounded border border-accent/40 bg-accent/10 px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-accent">
+        <span className="rounded border border-accent/40 bg-accent/10 px-2 py-1 label-mono text-[10px] text-accent">
           {r.product}
         </span>
         <span className="font-mono text-[10px] text-muted-foreground">{r.date}</span>
@@ -54,7 +54,7 @@ export function Reviews() {
   return (
     <Section
       id="reviews"
-      title="⭐ What Our Clients Say"
+      title="What Our Clients Say"
       subtitle="Real reviews from real people who trusted us."
     >
       <div className="relative -mx-4 overflow-hidden sm:-mx-6">

@@ -5,7 +5,7 @@ export function Comparison() {
   return (
     <Section
       id="compare"
-      title="📊 Compare & Save"
+      title="Compare & Save"
       subtitle="Every tool, every price — full transparency."
       className="border-y border-primary/10"
     >
@@ -16,7 +16,7 @@ export function Comparison() {
               {["Product", "Real Price", "Offer Price", "You Save", "Rating"].map((h) => (
                 <th
                   key={h}
-                  className="px-5 py-4 font-mono text-[11px] uppercase tracking-widest text-primary"
+                  className="px-5 py-4 label-mono text-primary"
                 >
                   {h}
                 </th>

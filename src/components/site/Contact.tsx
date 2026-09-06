@@ -25,7 +25,7 @@ export function Contact() {
   return (
     <Section
       id="contact"
-      title="📡 Connect With Us"
+      title="Connect With Us"
       subtitle="Reach out for inquiries, collaborations, or support."
       className="border-t border-primary/10"
     >
@@ -39,7 +39,7 @@ export function Contact() {
           <textarea required name="message" rows={5} placeholder="Message" className={field} />
           <button
             type="submit"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 font-mono text-sm font-bold uppercase tracking-widest text-primary-foreground transition-all hover:glow-cyan"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 label-mono text-primary-foreground transition-all hover:glow-cyan"
           >
             <Send className="size-4" /> {sent ? "Sent" : "Transmit Message"}
           </button>
@@ -52,7 +52,7 @@ export function Contact() {
                 <c.icon className="size-4 text-primary" />
               </div>
               <div>
-                <p className="text-[11px] uppercase tracking-widest text-muted-foreground">
+                <p className="label-mono text-muted-foreground">
                   {c.label}
                 </p>
                 <p className="font-mono text-sm">{c.value}</p>
@@ -74,7 +74,7 @@ export function Contact() {
               ))}
             </div>
             <div>
-              <p className="flex items-center gap-2 font-display text-sm font-bold text-neon">
+              <p className="flex items-center gap-2 font-display text-sm font-semibold text-neon">
                 <QrCode className="size-4" /> Quick Contact
               </p>
               <p className="mt-1 text-xs text-muted-foreground">

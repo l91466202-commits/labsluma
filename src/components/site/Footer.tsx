@@ -17,7 +17,7 @@ export function Footer() {
           <div>
             <div className="flex items-center gap-2">
               <Zap className="size-5 text-primary" />
-              <span className="font-display text-base font-bold tracking-[0.2em] text-neon">
+              <span className="font-display text-base font-semibold tracking-[0.14em] text-neon">
                 LUMA LABS
               </span>
             </div>
@@ -39,7 +39,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-mono text-xs uppercase tracking-widest text-accent">Quick Links</h3>
+            <h3 className="label-mono text-accent">Quick Links</h3>
             <ul className="mt-4 grid grid-cols-2 gap-2">
               {links.map((l) => (
                 <li key={l.href}>
@@ -55,7 +55,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-mono text-xs uppercase tracking-widest text-accent">Legal</h3>
+            <h3 className="label-mono text-accent">Legal</h3>
             <ul className="mt-4 space-y-2">
               {["Privacy Policy", "Terms of Service", "Disclaimer"].map((l) => (
                 <li key={l}>
@@ -71,7 +71,7 @@ export function Footer() {
           </div>
         </div>
 
-        <p className="mt-10 rounded-md border border-primary/15 bg-primary/5 px-4 py-3 text-center font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+        <p className="mt-10 rounded-md border border-primary/15 bg-primary/5 px-4 py-3 text-center label-mono text-muted-foreground">
           200+ Clients | 20+ Products | 3000+ Modules | 98% Satisfaction
         </p>
 

@@ -23,11 +23,11 @@ function StatCard({
       className="reveal glass-card glass-card-hover scanlines px-5 py-8 text-center"
       style={{ transitionDelay: `${index * 80}ms` }}
     >
-      <div className="font-mono text-3xl font-black text-gradient-neon sm:text-4xl">
+      <div className="font-display text-3xl font-semibold tracking-tight text-gradient-neon sm:text-4xl">
         {n.toLocaleString()}
         {suffix}
       </div>
-      <p className="mt-3 text-xs uppercase tracking-widest text-muted-foreground">{label}</p>
+      <p className="mt-3 label-mono text-muted-foreground">{label}</p>
     </div>
   );
 }
@@ -36,7 +36,7 @@ export function Stats() {
   return (
     <Section
       id="stats"
-      title="⚡ By The Numbers"
+      title="By The Numbers"
       subtitle="The impact we've made so far."
       className="border-y border-primary/10"
     >

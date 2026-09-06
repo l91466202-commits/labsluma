@@ -35,11 +35,11 @@ function Trust({ value, suffix, label }: { value: number; suffix: string; label:
   const n = useCounter(value, visible);
   return (
     <div ref={ref} className="glass-card px-4 py-4 text-center">
-      <div className="font-mono text-xl font-bold text-neon sm:text-2xl">
+      <div className="font-display text-xl font-semibold tracking-tight text-neon sm:text-2xl">
         {n.toLocaleString()}
         {suffix}
       </div>
-      <div className="mt-1 text-[11px] uppercase tracking-widest text-muted-foreground">
+      <div className="mt-1.5 label-mono text-muted-foreground">
         {label}
       </div>
     </div>
@@ -68,22 +68,22 @@ export function Hero() {
       />
 
       <div className="relative mx-auto w-full max-w-5xl text-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-primary">
+        <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-4 py-1.5 label-mono text-primary">
           <Terminal className="size-3" /> Luma Labs // Digital Studio
         </span>
 
-        <h1 className="mt-8 font-display text-3xl font-black leading-tight sm:text-5xl lg:text-6xl">
-          <span data-text="Build Digital Weapons." className="glitch block text-foreground">
+        <h1 className="mt-8 font-display text-[2rem] font-semibold leading-[1.1] sm:text-5xl lg:text-[3.75rem]">
+          <span className="block text-foreground">
             Build Digital Weapons.
           </span>
           <span className="mt-2 block text-gradient-neon">Rooted in Faith.</span>
         </h1>
 
-        <p className="mx-auto mt-6 max-w-2xl text-sm text-muted-foreground sm:text-lg">
+        <p className="mx-auto mt-6 max-w-xl text-[0.95rem] leading-relaxed text-muted-foreground sm:text-base">
           Tools for the modern digital warrior — automation, AI, and development solutions.
         </p>
 
-        <div className="mt-6 font-mono text-base text-accent sm:text-xl">
+        <div className="mt-6 font-mono text-sm tracking-tight text-accent sm:text-lg">
           <span className="text-muted-foreground">&gt;_ </span>
           <span className="text-neon-magenta">{typed}</span>
           <span className="caret text-primary">█</span>
@@ -92,14 +92,14 @@ export function Hero() {
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a
             href="#products"
-            className="group inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-7 py-3 font-mono text-sm font-bold uppercase tracking-widest text-primary-foreground transition-all hover:glow-cyan sm:w-auto"
+            className="group inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-7 py-3 label-mono text-primary-foreground transition-all hover:glow-cyan sm:w-auto"
           >
             Explore Tools
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
           </a>
           <a
             href="#contact"
-            className="inline-flex w-full items-center justify-center rounded-md border border-accent px-7 py-3 font-mono text-sm font-bold uppercase tracking-widest text-accent transition-all hover:glow-magenta hover:bg-accent/10 sm:w-auto"
+            className="inline-flex w-full items-center justify-center rounded-md border border-accent px-7 py-3 label-mono text-accent transition-all hover:glow-magenta hover:bg-accent/10 sm:w-auto"
           >
             Contact Us
           </a>

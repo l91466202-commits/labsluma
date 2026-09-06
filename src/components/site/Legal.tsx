@@ -31,7 +31,7 @@ export function Legal() {
         className="reveal mx-auto grid max-w-7xl gap-6 lg:grid-cols-2"
       >
         <article className="glass-card border-destructive/40 p-7">
-          <h2 className="flex items-center gap-2 font-display text-lg font-bold text-gold">
+          <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-gold">
             <AlertTriangle className="size-5" /> Educational Purpose Only
           </h2>
           <div className="mt-5 space-y-4">
@@ -44,7 +44,7 @@ export function Legal() {
         </article>
 
         <article className="glass-card p-7">
-          <h2 className="flex items-center gap-2 font-display text-lg font-bold text-neon">
+          <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-neon">
             <ScrollText className="size-5" /> Terms &amp; Services
           </h2>
           <p className="mt-4 text-sm text-muted-foreground">
