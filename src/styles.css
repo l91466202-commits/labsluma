@@ -244,14 +244,14 @@
   }
   &::before {
     color: var(--color-accent);
-    transform: translateX(-1.5px);
-    opacity: 0.6;
+    transform: translateX(-1px);
+    opacity: 0.35;
     mix-blend-mode: screen;
   }
   &::after {
     color: var(--color-primary);
-    transform: translateX(1.5px);
-    opacity: 0.5;
+    transform: translateX(1px);
+    opacity: 0.3;
     mix-blend-mode: screen;
   }
 }
