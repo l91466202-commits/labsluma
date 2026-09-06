@@ -19,16 +19,14 @@ export function Section({
   return (
     <section id={id} className={`relative px-4 py-20 sm:px-6 sm:py-28 ${className}`}>
       <div ref={ref} data-visible={visible} className="reveal mx-auto max-w-7xl">
-        <div className="mb-12 text-center">
-          <h2 className="font-display text-2xl font-bold tracking-tight sm:text-4xl">
-            <span className="text-gradient-neon">{title}</span>
+        <div className="mb-14 max-w-2xl">
+          <h2 className="font-display text-[1.75rem] font-semibold sm:text-[2.5rem]">
+            <span className="text-foreground">{title}</span>
           </h2>
           {subtitle && (
-            <p className="mx-auto mt-3 max-w-2xl text-sm text-muted-foreground sm:text-base">
-              {subtitle}
-            </p>
+            <p className="mt-3 text-[0.95rem] leading-relaxed text-muted-foreground">{subtitle}</p>
           )}
-          <div className="mx-auto mt-6 h-px w-24 bg-gradient-to-r from-transparent via-primary to-transparent" />
+          <div className="mt-6 h-px w-16 bg-primary/60" />
         </div>
         {children}
       </div>
