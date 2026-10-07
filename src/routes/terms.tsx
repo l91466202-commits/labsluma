@@ -1,0 +1,3 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { ContentPage, TermsSection } from '@/components/luma/LumaSite';
+export const Route = createFileRoute('/terms')({ head: () => ({ meta: [ { title: 'Terms & Services — Luma Lab Technologies' }, { name: 'description', content: 'Twelve clear terms covering licenses, authorized use, digital delivery, support, refunds, custom projects, and consumer rights.' }, { property: 'og:title', content: 'Terms & Services — Luma Lab Technologies' }, { property: 'og:description', content: 'Clear expectations for a responsible, transparent partnership.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' } ] }), component: () => <ContentPage><TermsSection /></ContentPage> });

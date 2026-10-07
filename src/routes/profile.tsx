@@ -1,0 +1,3 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { ContentPage, Dashboard } from '@/components/luma/LumaSite';
+export const Route = createFileRoute('/profile')({ head: () => ({ meta: [ { title: 'Your Personal Space — Luma Lab Technologies' }, { name: 'description', content: 'Explore the Luma demo profile with weekly progress, community members, skill milestones, and challenges.' }, { property: 'og:title', content: 'Your Personal Space — Luma Lab Technologies' }, { property: 'og:description', content: 'A little progress, every day. Explore the Luma demo experience.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' } ] }), component: () => <ContentPage><Dashboard /></ContentPage> });
