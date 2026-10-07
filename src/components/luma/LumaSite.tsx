@@ -1,0 +1,157 @@
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { Link, useRouterState } from '@tanstack/react-router';
+import { motion } from 'motion/react';
+import { ArrowUpRight, ArrowRight, Plus, Check, ChevronRight, ChevronDown, X, Menu, Bell, Sparkles, Trophy, Flame, Target, Users, Home, Newspaper, ShoppingBag, UserRound, Code2, Bot, Smartphone, ShieldCheck, Layers, Zap, Heart, Globe, Star, Mail, Send, MessageCircle, Monitor, Cpu, CircleCheck, Download } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { suite, terms, type SuiteProduct } from '@/data/luma';
+import { reviews } from '@/data/site';
+import { useCounter, useReveal } from '@/hooks/use-reveal';
+import profile from '@/assets/profile.jpg';
+import { Visual } from './Visual';
+
+const navigation = [
+  { label: 'Products', to: '/products' }, { label: 'Services', to: '/services' },
+  { label: 'Our story', to: '/about' }, { label: 'Pricing', to: '/pricing' },
+] as const;
+
+export function Brand() {
+  return <span className="brand"><span>Luma Lab<span className="brand-dot">.</span></span><small>TECHNOLOGIES</small></span>;
+}
+
+export function SiteShell({ children }: { children: ReactNode }) {
+  const [menu, setMenu] = useState(false);
+  const path = useRouterState({ select: s => s.location.pathname });
+  useEffect(() => setMenu(false), [path]);
+  const bottom = [
+    { label: 'Main', icon: Home, to: '/' }, { label: 'News', icon: Newspaper, to: '/news' },
+    { label: 'Shop', icon: ShoppingBag, to: '/products' }, { label: 'Profile', icon: UserRound, to: '/profile' },
+  ] as const;
+  return <div className="luma-site">
+    <header className="site-header"><nav className="header-inner">
+      <Link to="/" aria-label="Luma Lab Technologies home"><Brand /></Link>
+      <div className="desktop-nav">{navigation.map(n => <Link key={n.to} to={n.to} activeProps={{ className: 'selected' }}>{n.label}</Link>)}</div>
+      <div className="header-actions"><span className="available"><i /> Available for projects</span><Button asChild className="rounded-full" size="sm"><Link to="/contact">Let’s talk <ArrowUpRight /></Link></Button><Button variant="ghost" size="icon" className="mobile-menu" onClick={() => setMenu(!menu)} aria-label="Toggle navigation" aria-expanded={menu}>{menu ? <X /> : <Menu />}</Button></div>
+    </nav>{menu && <div className="mobile-links">{navigation.map(n => <Link key={n.to} to={n.to}>{n.label}<ArrowUpRight size={16} /></Link>)}</div>}</header>
+    <main>{children}</main>
+    <footer className="site-footer"><div className="wrap footer-top"><Link to="/"><Brand /></Link><p>We build the future, one line at a time.</p><span>Built with purpose. Guided by faith.</span></div><div className="wrap footer-bottom"><span>© 2026 Luma Lab Technologies</span><Link to="/terms">Terms & Services <ArrowUpRight size={12} /></Link><Link to="/contact">Get in touch <ArrowUpRight size={12} /></Link></div></footer>
+    <nav className="bottom-nav" aria-label="Quick navigation">{bottom.map(n => <Button key={n.to} asChild variant="ghost" className={`bottom-item ${path === n.to ? 'active' : ''}`}><Link to={n.to}><n.icon /><span>{n.label}</span>{path === n.to && <i />}</Link></Button>)}</nav>
+  </div>;
+}
+
+export function Heading({ eyebrow, title, description, children }: { eyebrow: string; title: string; description?: string; children?: ReactNode }) {
+  return <div className="section-heading"><div><span className="eyebrow"><i />{eyebrow}</span><h2 className="script-heading">{title}</h2>{description && <p>{description}</p>}</div>{children}</div>;
+}
+
+export function HeroNew() {
+  return <section className="hero" id="home">
+    <div className="hero-grid" aria-hidden="true" />
+    <Visual />
+    <div className="wrap hero-content"><motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
+      <span className="eyebrow hero-eyebrow"><i /> INDEPENDENT TECH STUDIO · EST. 2025</span>
+      <h1 className="hero-title"><span>Luma Lab</span><strong>Technologies<span className="brand-dot">.</span></strong></h1>
+      <p className="hero-tagline">We build the future,<br />one line at a time.</p>
+      <p className="hero-description">Intelligent tools. Meaningful experiences.<br />Technology that moves you forward.</p>
+      <div className="hero-buttons"><Button size="lg" className="rounded-full" asChild><Link to="/products">Explore the suite <ArrowUpRight /></Link></Button><Button variant="ghost" size="lg" asChild><Link to="/services">What we build <ArrowRight /></Link></Button></div>
+      <div className="hero-proof"><div className="avatar-stack"><img src={profile} alt="Luma community" width={40} height={40} /><span>AH</span><span>YN</span><span>+200</span></div><div><div className="stars">★★★★★</div><small>Trusted by 200+ forward-thinkers</small></div></div>
+    </motion.div></div>
+    <span className="scene-label"><span>01 / THE LUMA CORE</span><small>IDEAS IN CONSTANT MOTION</small></span>
+    <div className="hero-bottom wrap"><span><i /> HUMAN IDEAS. DIGITAL POSSIBILITIES.</span><Link to="/profile">Enter your next level <ChevronDown size={15} /></Link><span>SCROLL TO DISCOVER ↓</span></div>
+  </section>;
+}
+
+export function Dashboard() {
+  const [day, setDay] = useState(2);
+  const [completed, setCompleted] = useState(false);
+  const [notice, setNotice] = useState(false);
+  const [friends, setFriends] = useState(false);
+  return <section className="section dashboard-section"><div className="wrap">
+    <Heading eyebrow="YOUR PERSONAL SPACE" title="A little progress. Every day." description="Build your skills. Find your people. Unlock what’s next."><span className="pill">Demo profile <span className="live-dot" /></span></Heading>
+    <div className="dashboard-grid">
+      <article className="profile-card dark-card"><div className="profile-top"><span className="tiny-label">USER DASHBOARD</span><Button variant="ghost" size="icon" aria-label="View notifications" onClick={() => setNotice(!notice)}><Bell size={17} /></Button></div>{notice && <p className="notification">Your next challenge is ready. Earn 150 XP today.</p>}
+        <div className="profile-person"><img src={profile} alt="Demo profile avatar" width={80} height={80} loading="lazy" /><div><h3>Hey, Rayyan <span>✌</span></h3><p>@rayyan.builds <span className="live-dot" /></p></div><span className="level-pill">LVL {completed ? 13 : 12}</span></div>
+        <div className="profile-stats"><div><Target /><strong>{completed ? '90' : '86'}<small>%</small></strong><span>Win / Lose</span></div><div><Zap /><strong>{completed ? '13' : '12'}</strong><span>Level</span></div><div><Flame /><strong>24</strong><span>Days streak</span></div></div>
+        <div className="calendar-heading"><span>This week</span><small>October 05 – 11</small></div><div className="week-strip">{['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d, i) => <Button key={d} variant="ghost" onClick={() => setDay(i)} aria-pressed={day === i} className={day === i ? 'day selected' : 'day'}><span>{d}</span><strong>{5 + i}</strong><i /></Button>)}</div>
+      </article>
+      <article className="progress-card dark-card"><div className="card-top"><span className="tiny-label">YOU’RE ON A ROLL</span><Sparkles size={16} /></div><div className="trophy-visual"><Trophy strokeWidth={1.3} /></div><h3>Keep it up!</h3><p>{completed ? 'Challenge complete. A new level unlocked.' : 'Small wins make extraordinary things.'}</p><div className="progress-dots">{[0, 1, 2, 3, 4, 5, 6].map(i => <i key={i} className={i < (completed ? 7 : 4) ? 'filled' : ''} />)}</div><span className="progress-count">{completed ? '7' : '4'} of 7 milestones complete</span></article>
+      <div className="dashboard-side"><article className="friends-card dark-card"><div className="card-top"><h3>Friends online</h3><span className="online-count">4 online</span></div><div className="friends-row"><div className="avatar-stack"><img src={profile} alt="Rayyan" width={42} height={42} loading="lazy" /><span className="forest-avatar">AH</span><span className="peach-avatar">FN</span><span>YM</span></div><Button variant="ghost" size="icon" onClick={() => setFriends(true)} aria-label="View online friends"><ArrowUpRight /></Button></div></article>
+        <article className="task-card"><span className="tiny-label">YOUR NEXT CHALLENGE</span><div className="task-title"><h3>Complete<br />new tasks.</h3><ArrowUpRight size={26} /></div><p>{completed ? '+150 XP earned · Level 13 unlocked' : 'Build a workflow. Earn 150 XP.'}</p><Button onClick={() => setCompleted(!completed)} variant="secondary" className="task-button">{completed ? <><Check /> Challenge completed</> : <>Accept challenge <ArrowRight /></>}</Button></article></div>
+    </div>
+    <Dialog open={friends} onOpenChange={setFriends}><DialogContent><DialogTitle>Friends online</DialogTitle><DialogDescription>Luma community · demo members</DialogDescription>{['Ahmed · Building with Falcon', 'Fatima · Exploring the product suite', 'Yusuf · Learning Kotlin', 'Aisha · Automating a workflow'].map(f => <div className="friend-entry" key={f}><Users size={18} /><span>{f}</span><i className="live-dot" /></div>)}</DialogContent></Dialog>
+  </div></section>;
+}
+
+export function ProductSuite() {
+  const [filter, setFilter] = useState('All products');
+  const [selected, setSelected] = useState<SuiteProduct | null>(null);
+  const [all, setAll] = useState(false);
+  const filtered = suite.filter(p => filter === 'All products' || p.category === filter);
+  const shown = all ? filtered : filtered.slice(0, 3);
+  return <section className="section product-section"><div className="wrap">
+    <Heading eyebrow="CRAFTED TO MAKE A DIFFERENCE" title="The Product Suite." description="Less busywork. More possibility. Meet your new unfair advantage."><span className="section-note">PURPOSE-BUILT. FUTURE-READY. <ArrowUpRight size={16} /></span></Heading>
+    <div className="product-toolbar"><div className="filter-tabs" role="tablist" aria-label="Product categories">{['All products', 'AI & Automation', 'Digital Tools', 'Developer'].map(f => <Button key={f} role="tab" aria-selected={filter === f} variant="ghost" className={filter === f ? 'selected' : ''} onClick={() => { setFilter(f); setAll(false); }}>{f}</Button>)}</div><span>{filtered.length.toString().padStart(2, '0')} products <Layers size={15} /></span></div>
+    <div className="product-grid">{shown.map((p, i) => <article className="shop-card" key={p.name}>
+      <div className="product-image"><span className="product-type">{p.category}</span><span className="product-number">0{i + 1}</span><img src={p.image} alt={`${p.name} green and chrome sculptural product artwork`} loading="lazy" width={1024} height={1024} /><div className="hover-sculpture"><Visual miniature /></div></div>
+      <div className="product-info"><div><span className="product-kind">{p.kind}</span><h3>{p.name}</h3></div><Button className="product-plus" variant="secondary" size="icon" aria-label={`View ${p.name}`} onClick={() => setSelected(p)}><Plus /></Button><div className="product-meta"><strong>${p.offer}<span>USD</span></strong><span><ShieldCheck size={14} /><Zap size={14} /><span><Star size={13} /> {p.rating}</span></span></div></div>
+    </article>)}</div>
+    {filtered.length > 3 && <div className="view-all"><Button variant="outline" className="rounded-full" onClick={() => setAll(!all)}>{all ? 'Show featured products' : 'View all products'} <ArrowUpRight /></Button></div>}
+    <Dialog open={selected !== null} onOpenChange={open => { if (!open) setSelected(null); }}><DialogContent className="product-dialog">{selected && <><img src={selected.image} width={1024} height={1024} alt={`${selected.name} artwork`} /><div className="detail-content"><span className="eyebrow">{selected.category}</span><DialogTitle>{selected.name}</DialogTitle><strong className="detail-price">${selected.offer} <small>USD</small></strong><DialogDescription>{selected.description}</DialogDescription><div className="detail-specs"><span><Monitor />{selected.platform}</span><span><ShieldCheck />Authorized use</span><span><Download />Digital delivery</span></div><ul>{(selected.features || ['Streamlined workflows', 'Dedicated product support', 'Personal-use license']).map(f => <li key={f}><Check size={16} />{f}</li>)}</ul><Button asChild className="w-full"><Link to="/contact" search={{ product: selected.name }}>Enquire about {selected.name} <ArrowUpRight /></Link></Button></div></>}</DialogContent></Dialog>
+  </div></section>;
+}
+
+const services = [
+  { icon: Code2, name: 'Web Development', detail: 'Considered websites and powerful web apps. From the first idea to the final interaction.', tech: 'REACT · TYPESCRIPT · TAILWIND' },
+  { icon: Bot, name: 'AI & Automation', detail: 'Intelligent assistants that connect your tools and put repetitive work on autopilot.', tech: 'PYTHON · NODE.JS · KOTLIN' },
+  { icon: Smartphone, name: 'Native Android', detail: 'Purpose-built Kotlin apps, background services, and permission-aware device automation.', tech: 'KOTLIN · ANDROID · JAVA' },
+  { icon: Layers, name: 'Product Design', detail: 'Human-centered interfaces with a sharp eye for the details that make a product feel right.', tech: 'UI / UX · DESIGN SYSTEMS' },
+  { icon: ShieldCheck, name: 'Security Research', detail: 'Responsible testing in authorized labs. Understand your systems, and make them stronger.', tech: 'AUTHORIZED TESTING · PRIVACY' },
+  { icon: Globe, name: 'Connected Systems', detail: 'Reliable integrations, APIs, and scalable foundations built for your next chapter.', tech: 'NODE.JS · EXPRESS · FIREBASE' },
+];
+export function ServicesSection() {
+  return <section className="section services-section"><div className="wrap"><Heading eyebrow="FROM POSSIBILITY TO PRODUCT" title="Ideas deserve to be built." description="A small studio. A full spectrum of digital craftsmanship." /><div className="services-grid">{services.map((s, i) => <article key={s.name} className="service-card"><div className="service-top"><span className="service-icon"><s.icon /></span><span>0{i + 1}</span></div><h3>{s.name}</h3><p>{s.detail}</p><div className="service-tech">{s.tech}<ArrowUpRight size={15} /></div></article>)}</div><div className="kotlin-band"><span className="kotlin-icon">K</span><div><h3>Why Kotlin? Native by nature.</h3><p>Google’s officially supported Android language. Background services, system APIs, AccessibilityService, and DeviceAdmin — with explicit user consent and full Java interoperability.</p></div><span className="pill">Made for Android <Smartphone size={14} /></span></div></div></section>;
+}
+
+export function WhyUs() {
+  return <section className="section why-section"><div className="wrap"><Heading eyebrow="A DIFFERENT KIND OF STUDIO" title="Good tech. Better intentions." description="We believe the way you build matters just as much as what you build." /><div className="why-grid">{[{ icon: Zap, title: 'Fast by design', text: 'Lean processes. Thoughtful code. No unnecessary layers between your idea and the real world.' }, { icon: ShieldCheck, title: 'Secure at the core', text: 'Privacy, permissions, and responsible development are foundations, never afterthoughts.' }, { icon: Layers, title: 'Ready to grow', text: 'Scalable systems that make room for what comes next. Built for today, prepared for tomorrow.' }, { icon: Heart, title: 'Faith-centered', text: 'Rooted in our Muslim community. Guided by integrity, purpose, and a commitment to do good.' }].map(s => <div key={s.title}><s.icon /><h3>{s.title}</h3><p>{s.text}</p></div>)}</div></div></section>;
+}
+
+export function Testimonials() {
+  const { ref, visible } = useReveal<HTMLDivElement>();
+  const count = useCounter(200, visible);
+  const [page, setPage] = useState(0);
+  return <section className="section reviews-section"><div className="wrap"><Heading eyebrow="GOOD WORDS. REAL CONNECTIONS." title="Built together. Loved worldwide."><div className="client-counter" ref={ref}><strong>{count}+</strong><span>Clients served</span></div></Heading><div className="reviews-grid">{reviews.slice(page * 3, page * 3 + 3).map(r => <article className="review-card" key={r.name}><span className="stars">★★★★★</span><p>“{r.text}”</p><div className="review-person"><span className="initial-avatar">{r.name.split(' ').map(n => n[0]).join('')}</span><div><h3>{r.name}</h3><small>{r.location}</small></div><CircleCheck size={17} /></div></article>)}</div><div className="review-controls">{[0, 1, 2, 3].map(i => <Button key={i} aria-label={`Testimonials page ${i + 1}`} aria-pressed={page === i} variant="ghost" onClick={() => setPage(i)} className={page === i ? 'review-dot selected' : 'review-dot'} />)}</div></div></section>;
+}
+
+export function PricingSection() {
+  return <section className="section pricing-section"><div className="wrap pricing-layout"><div><span className="eyebrow"><i /> ONE BUNDLE. EVERY POSSIBILITY.</span><h2 className="script-heading">Your next chapter,<br />all included.</h2><p>All Luma Lab products. One simple price.<br />More time building, less time choosing.</p><div className="bundle-features">{['All Luma Lab digital products', 'Lifetime product updates', 'Priority support', 'One-time payment. No subscription.'].map(f => <span key={f}><Check size={17} />{f}</span>)}</div><small className="pricing-disclaimer">Custom services, deployment, and third-party fees excluded.</small></div><div className="bundle-price"><span className="pill"><Sparkles size={14} /> THE COMPLETE COLLECTION</span><div><strong>$500</strong><span>USD · ONE TIME</span></div><Button asChild size="lg" className="rounded-full"><Link to="/contact" search={{ product: 'All Luma Lab Products — $500 bundle' }}>Get the complete bundle <ArrowUpRight /></Link></Button><small>A lifetime of possibilities starts here.</small></div></div></section>;
+}
+
+export function TermsSection() {
+  const [expanded, setExpanded] = useState<number | null>(0);
+  return <section className="section terms-section"><div className="wrap"><Heading eyebrow="CLEAR EXPECTATIONS. MUTUAL RESPECT." title="Terms & Services." description="The essentials for a transparent, responsible partnership. Updated October 7, 2026." /><div className="terms-list">{terms.map(([title, detail], i) => <div className="term" key={title}><Button variant="ghost" onClick={() => setExpanded(expanded === i ? null : i)} aria-expanded={expanded === i}><span className="term-number">{String(i + 1).padStart(2, '0')}</span><span>{title}</span>{expanded === i ? <X /> : <Plus />}</Button>{expanded === i && <p>{detail}</p>}</div>)}</div></div></section>;
+}
+
+export function ContactSection({ product = '' }: { product?: string }) {
+  const [prepared, setPrepared] = useState(false);
+  const [draft, setDraft] = useState('');
+  function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const body = `Name: ${data.get('name')}\nEmail: ${data.get('email')}\n\n${data.get('message')}`;
+    const url = `mailto:contact@lumalabs.io?subject=${encodeURIComponent(String(data.get('subject')))}&body=${encodeURIComponent(body)}`;
+    setDraft(url); setPrepared(true); window.location.href = url;
+  }
+  return <section className="section contact-section"><div className="wrap contact-layout"><div><span className="eyebrow"><i /> LET’S CREATE SOMETHING MEANINGFUL</span><h2 className="script-heading">Your idea.<br />Our next obsession.</h2><p>Tell us what you have in mind.<br />Big ambitions and small beginnings welcome.</p><a className="contact-email" href="mailto:contact@lumalabs.io">contact@lumalabs.io <ArrowUpRight size={19} /></a><div className="contact-channels"><Button asChild variant="outline" className="rounded-full"><a href="https://t.me/lumalabs" target="_blank" rel="noreferrer"><Send />Telegram</a></Button><Button variant="outline" className="rounded-full" disabled title="WhatsApp contact number awaiting confirmation"><MessageCircle />WhatsApp · coming soon</Button></div></div><form onSubmit={submit} className="contact-form"><div className="form-row"><label>Your name<input name="name" required placeholder="Rayyan Ahmed" autoComplete="name" /></label><label>Email address<input name="email" type="email" required placeholder="you@company.com" autoComplete="email" /></label></div><label>What are you interested in?<input name="subject" required key={product} defaultValue={product} placeholder="A product, a project, a possibility…" /></label><label>A little about your idea<textarea name="message" rows={4} required placeholder="Let’s hear it…" /></label><Button type="submit" size="lg" className="rounded-full">Prepare email <ArrowUpRight /></Button>{prepared && <p className="form-feedback"><Check size={16} />Email draft prepared — send it from your email app. <a href={draft}>Open draft</a></p>}</form></div></section>;
+}
+
+export function NewsSection() {
+  return <section className="section"><div className="wrap"><Heading eyebrow="FROM THE STUDIO" title="The next chapter." description="Product spotlights and ideas from the Luma ecosystem." /><div className="services-grid">{[{ title: 'Meet your everyday AI companions', body: 'Falcon brings automation to your desktop. Jarvis makes mobile workflows feel effortless.', icon: Bot }, { title: 'Native Android, built with intention', body: 'Discover why Kotlin is at the center of our mobile development practice.', icon: Smartphone }, { title: 'One collection. Endless possibilities.', body: 'Explore our complete $500 product bundle with lifetime updates and priority support.', icon: Sparkles }].map(n => <article className="service-card" key={n.title}><span className="service-icon"><n.icon /></span><h3>{n.title}</h3><p>{n.body}</p><Button asChild variant="link"><Link to={n.icon === Smartphone ? '/services' : '/products'}>Explore <ArrowUpRight /></Link></Button></article>)}</div></div></section>;
+}
+
+export function HomePage() {
+  return <SiteShell><HeroNew /><Dashboard /><ProductSuite /><ServicesSection /><WhyUs /><Testimonials /><PricingSection /><TermsSection /><ContactSection /></SiteShell>;
+}
+
+export function ContentPage({ children }: { children: ReactNode }) {
+  return <SiteShell><div className="content-page">{children}</div></SiteShell>;
+}
