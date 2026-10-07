@@ -1,0 +1,3 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { ContentPage, ProductSuite } from '@/components/luma/LumaSite';
+export const Route = createFileRoute('/products')({ head: () => ({ meta: [ { title: 'Product Suite — Luma Lab Technologies' }, { name: 'description', content: 'Explore Falcon, Jarvis and the Luma product suite. Intelligent automation and digital tools for your next chapter.' }, { property: 'og:title', content: 'Product Suite — Luma Lab Technologies' }, { property: 'og:description', content: 'Purpose-built automation, AI, and digital products.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' } ] }), component: () => <ContentPage><ProductSuite /></ContentPage> });

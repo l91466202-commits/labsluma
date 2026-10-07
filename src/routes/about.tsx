@@ -1,0 +1,3 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { ContentPage, WhyUs } from '@/components/luma/LumaSite';
+export const Route = createFileRoute('/about')({ head: () => ({ meta: [ { title: 'Our Story & Purpose — Luma Lab Technologies' }, { name: 'description', content: 'A Muslim-community tech studio guided by integrity, thoughtful design, secure systems, and purposeful innovation.' }, { property: 'og:title', content: 'Our Story — Luma Lab Technologies' }, { property: 'og:description', content: 'Good technology. Better intentions. Rooted in community and faith.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' } ] }), component: () => <ContentPage><WhyUs /></ContentPage> });
