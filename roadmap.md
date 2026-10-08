@@ -6,6 +6,6 @@
 - [x] Verify desktop/mobile, interactions, and package security update.
 
 # Product updates
-- [ ] Create name-inspired medium-sized logos while preserving product colors.
-- [ ] Add standard $300 and custom 3D $500 web development with languages listed.
-- [ ] Verify product details, enquiries, and page rendering.
+- [x] Create name-inspired medium-sized logos while preserving product colors.
+- [x] Add standard $300 and custom 3D $500 web development with languages listed.
+- [x] Verify product details, enquiries, and page rendering.
