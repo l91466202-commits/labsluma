@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { Section } from "./Section";
 
 const channels = [
-  { icon: Mail, label: "Email", value: "contact@lumalabs.io" },
+  { icon: Mail, label: "Email", value: "lumalabs339@gmail.com" },
   { icon: Send, label: "Telegram", value: "@lumalabs" },
   { icon: Phone, label: "WhatsApp", value: "+1 (555) 018-2049" },
 ];
