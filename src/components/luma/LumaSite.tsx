@@ -9,6 +9,7 @@ import { reviews } from '@/data/site';
 import { useCounter, useReveal } from '@/hooks/use-reveal';
 import profile from '@/assets/profile.jpg';
 import { Visual } from './Visual';
+import { ChatBot } from './ChatBot';
 
 const navigation = [
   { label: 'Products', to: '/products' }, { label: 'Services', to: '/services' },
@@ -34,6 +35,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <div className="header-actions"><span className="available"><i /> Available for projects</span><Button asChild className="rounded-full" size="sm"><Link to="/contact">Let’s talk <ArrowUpRight /></Link></Button><Button variant="ghost" size="icon" className="mobile-menu" onClick={() => setMenu(!menu)} aria-label="Toggle navigation" aria-expanded={menu}>{menu ? <X /> : <Menu />}</Button></div>
     </nav>{menu && <div className="mobile-links">{navigation.map(n => <Link key={n.to} to={n.to}>{n.label}<ArrowUpRight size={16} /></Link>)}</div>}</header>
     <main>{children}</main>
+    <ChatBot />
     <footer className="site-footer"><div className="wrap footer-top"><Link to="/"><Brand /></Link><p>We build the future, one line at a time.</p><span>Built with purpose. Guided by faith.</span></div><div className="wrap footer-bottom"><span>© 2026 Luma Lab Technologies</span><Link to="/terms">Terms & Services <ArrowUpRight size={12} /></Link><Link to="/contact">Get in touch <ArrowUpRight size={12} /></Link></div></footer>
     <nav className="bottom-nav" aria-label="Quick navigation">{bottom.map(n => <Button key={n.to} asChild variant="ghost" className={`bottom-item ${path === n.to ? 'active' : ''}`}><Link to={n.to}><n.icon /><span>{n.label}</span>{path === n.to && <i />}</Link></Button>)}</nav>
   </div>;
