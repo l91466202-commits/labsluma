@@ -55,7 +55,7 @@ export function HeroNew() {
       <p className="hero-tagline">We build the future,<br />one line at a time.</p>
       <p className="hero-description">Intelligent tools. Meaningful experiences.<br />Technology that moves you forward.</p>
       <div className="hero-buttons"><Button size="lg" className="rounded-full" asChild><Link to="/products">Explore the suite <ArrowUpRight /></Link></Button><Button variant="ghost" size="lg" asChild><Link to="/services">What we build <ArrowRight /></Link></Button></div>
-      <div className="hero-proof"><div className="avatar-stack"><img src={profile} alt="Luma community" width={40} height={40} /><span>AH</span><span>YN</span><span>+200</span></div><div><div className="stars">★★★★★</div><small>Trusted by 200+ forward-thinkers</small></div></div>
+      <div className="hero-proof"><div className="avatar-stack"><img src={profile} alt="Madlab community" width={40} height={40} /><span>AH</span><span>YN</span><span>+200</span></div><div><div className="stars">★★★★★</div><small>Trusted by 200+ forward-thinkers</small></div></div>
     </motion.div></div>
     <span className="scene-label"><span>01 / THE MADLAB CORE</span><small>IDEAS IN CONSTANT MOTION</small></span>
     <div className="hero-bottom wrap"><span><i /> HUMAN IDEAS. DIGITAL POSSIBILITIES.</span><Link to="/profile">Enter your next level <ChevronDown size={15} /></Link><span>SCROLL TO DISCOVER ↓</span></div>
