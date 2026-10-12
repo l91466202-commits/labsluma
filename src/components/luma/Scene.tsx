@@ -63,7 +63,7 @@ function Sculpture({ miniature = false }: { miniature?: boolean }) {
         <pointsMaterial color={palette.green} size={0.018} transparent opacity={0.65} sizeAttenuation />
       </points>
       <Suspense fallback={null}>
-        <Center position={[0, -2.55, -2]}><Text3D font={font.url} size={0.7} height={0.08} bevelEnabled bevelSize={0.012} bevelThickness={0.02}>LUMA LAB<meshStandardMaterial color={palette.forest} metalness={0.5} roughness={0.45} /></Text3D></Center>
+        <Center position={[0, -2.55, -2]}><Text3D font={font.url} size={0.7} height={0.08} bevelEnabled bevelSize={0.012} bevelThickness={0.02}>MADLAB<meshStandardMaterial color={palette.forest} metalness={0.5} roughness={0.45} /></Text3D></Center>
       </Suspense>
     </>}
     <ambientLight intensity={0.65} />

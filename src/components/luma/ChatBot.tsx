@@ -28,14 +28,14 @@ export function ChatBot() {
           <div className="flex items-center justify-between border-b border-border px-4 py-3">
             <div className="flex items-center gap-2">
               <span className="flex size-8 items-center justify-center rounded-full bg-primary/15 text-primary"><CircuitBoard className="size-4" /></span>
-              <div><p className="text-sm font-semibold">Luma Assistant</p><p className="text-xs text-muted-foreground">Ask about products, prices & services</p></div>
+              <div><p className="text-sm font-semibold">Madlab Assistant</p><p className="text-xs text-muted-foreground">Ask about products, prices & services</p></div>
             </div>
             <button aria-label="Close chat" onClick={() => setOpen(false)} className="text-muted-foreground hover:text-foreground"><X className="size-4" /></button>
           </div>
           <Conversation className="flex-1">
             <ConversationContent>
               {messages.length === 0 ? (
-                <ConversationEmptyState title="Assalamu alaikum! 👋" description="Ask me anything about Luma Lab products, pricing, or how to reach us." />
+                <ConversationEmptyState title="Assalamu alaikum! 👋" description="Ask me anything about Madlab products, pricing, or how to reach us." />
               ) : (
                 messages.map((m) => (
                   <Message key={m.id} from={m.role}>
@@ -45,7 +45,7 @@ export function ChatBot() {
                   </Message>
                 ))
               )}
-              {status === "submitted" && <p className="text-xs text-muted-foreground">Luma is typing…</p>}
+              {status === "submitted" && <p className="text-xs text-muted-foreground">Madlab is typing…</p>}
             </ConversationContent>
             <ConversationScrollButton />
           </Conversation>
