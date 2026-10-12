@@ -97,6 +97,19 @@ export function ProductSuite() {
       <div className="product-info"><div><span className="product-kind">{p.kind}</span><h3>{p.name}</h3></div><Button className="product-plus" variant="secondary" size="icon" aria-label={`View ${p.name}`} onClick={() => setSelected(p)}><Plus /></Button>{p.service && <div className="product-stack"><span>Languages</span><p>{p.languages.join(' · ')}</p><span>Technology</span><p>{p.technologies.join(' · ')}</p><small>Hosting & deployment excluded</small></div>}<div className="product-meta"><strong>${p.offer}<span>USD</span></strong><span><ShieldCheck size={14} /><Zap size={14} />{!p.service && <span><Star size={13} /> {p.rating}</span>}</span></div></div>
     </article>)}</div>
     {filtered.length > 3 && <div className="view-all"><Button variant="outline" className="rounded-full" onClick={() => setAll(!all)}>{all ? 'Show featured products' : 'View all products'} <ArrowUpRight /></Button></div>}
+    <div className="product-marquee" aria-label="Full product lineup">
+      <span className="marquee-label">THE FULL LINEUP · TAP ANY NAME</span>
+      <div className="marquee-viewport">
+        <div className="marquee-track">{[0, 1].map(group => <div className="marquee-group" key={group} aria-hidden={group === 1}>
+          {suite.map(p => <button type="button" className="marquee-item" key={p.name} tabIndex={group === 0 ? 0 : -1} onClick={() => setSelected(p)}>
+            <img src={p.image} alt="" width={512} height={512} loading="lazy" />
+            <span>{p.name}</span>
+            <strong>${p.offer}</strong>
+          </button>)}
+        </div>)}</div>
+      </div>
+    </div>
+
     <Dialog open={selected !== null} onOpenChange={open => { if (!open) setSelected(null); }}><DialogContent className="product-dialog">{selected && <><div className="product-detail-logo"><img src={selected.image} width={512} height={512} alt={`${selected.name} logo`} loading="lazy" /></div><div className="detail-content"><span className="eyebrow">{selected.category}</span><DialogTitle>{selected.name}</DialogTitle><strong className="detail-price">${selected.offer} <small>USD</small></strong><DialogDescription>{selected.description}</DialogDescription><div className="detail-specs"><span><Monitor />{selected.platform}</span><span><ShieldCheck />{selected.service ? 'Custom project' : 'Authorized use'}</span><span><Download />Digital delivery</span></div>{selected.service && <div className="detail-stack"><strong>Languages</strong><p>{selected.languages.join(' · ')}</p><strong>Technology</strong><p>{selected.technologies.join(' · ')}</p></div>}<ul>{(selected.features || ['Streamlined workflows', 'Dedicated product support', 'Personal-use license']).map(f => <li key={f}><Check size={16} />{f}</li>)}</ul><Button asChild className="w-full enquiry-button"><Link to="/contact" search={{ product: `${selected.name}${selected.service ? ` — $${selected.offer}` : ''}` }}>Enquire about this {selected.service ? 'website' : 'product'} <ArrowUpRight /></Link></Button></div></>}</DialogContent></Dialog>
   </div></section>;
 }
