@@ -17,7 +17,7 @@ const navigation = [
 ] as const;
 
 export function Brand() {
-  return <span className="brand"><span>Luma Lab<span className="brand-dot">.</span></span><small>TECHNOLOGIES</small></span>;
+  return <span className="brand"><span>Madlab<span className="brand-dot">.</span></span><small>A DIVISION OF LUMA LABS INC.</small></span>;
 }
 
 export function SiteShell({ children }: { children: ReactNode }) {
@@ -30,13 +30,13 @@ export function SiteShell({ children }: { children: ReactNode }) {
   ] as const;
   return <div className="luma-site">
     <header className="site-header"><nav className="header-inner">
-      <Link to="/" aria-label="Luma Lab Technologies home"><Brand /></Link>
+      <Link to="/" aria-label="Madlab — a Luma Labs Inc. division"><Brand /></Link>
       <div className="desktop-nav">{navigation.map(n => <Link key={n.to} to={n.to} activeProps={{ className: 'selected' }}>{n.label}</Link>)}</div>
       <div className="header-actions"><span className="available"><i /> Available for projects</span><Button asChild className="rounded-full" size="sm"><Link to="/contact">Let’s talk <ArrowUpRight /></Link></Button><Button variant="ghost" size="icon" className="mobile-menu" onClick={() => setMenu(!menu)} aria-label="Toggle navigation" aria-expanded={menu}>{menu ? <X /> : <Menu />}</Button></div>
     </nav>{menu && <div className="mobile-links">{navigation.map(n => <Link key={n.to} to={n.to}>{n.label}<ArrowUpRight size={16} /></Link>)}</div>}</header>
     <main>{children}</main>
     <ChatBot />
-    <footer className="site-footer"><div className="wrap footer-top"><Link to="/"><Brand /></Link><p>We build the future, one line at a time.</p><span>Built with purpose. Guided by faith.</span></div><div className="wrap footer-bottom"><span>© 2026 Luma Lab Technologies</span><Link to="/terms">Terms & Services <ArrowUpRight size={12} /></Link><Link to="/contact">Get in touch <ArrowUpRight size={12} /></Link></div></footer>
+    <footer className="site-footer"><div className="wrap footer-top"><Link to="/"><Brand /></Link><p>We build the future, one line at a time.</p><span>Madlab is the digital products division of Luma Labs Inc.</span></div><div className="wrap footer-bottom"><span>Powered by Luma Labs Inc. | Copyright © 2026 MadLab</span><Link to="/terms">Terms & Services <ArrowUpRight size={12} /></Link><Link to="/contact">Get in touch <ArrowUpRight size={12} /></Link></div></footer>
     <nav className="bottom-nav" aria-label="Quick navigation">{bottom.map(n => <Button key={n.to} asChild variant="ghost" className={`bottom-item ${path === n.to ? 'active' : ''}`}><Link to={n.to}><n.icon /><span>{n.label}</span>{path === n.to && <i />}</Link></Button>)}</nav>
   </div>;
 }
@@ -50,14 +50,14 @@ export function HeroNew() {
     <div className="hero-grid" aria-hidden="true" />
     <Visual />
     <div className="wrap hero-content"><motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-      <span className="eyebrow hero-eyebrow"><i /> INDEPENDENT TECH STUDIO · EST. 2025</span>
-      <h1 className="hero-title"><span>Luma Lab</span><strong>Technologies<span className="brand-dot">.</span></strong></h1>
+      <span className="eyebrow hero-eyebrow"><i /> A LUMA LABS INC. DIVISION · EST. 2025</span>
+      <h1 className="hero-title"><span>Madlab</span><strong>by Luma Labs Inc.</strong></h1>
       <p className="hero-tagline">We build the future,<br />one line at a time.</p>
       <p className="hero-description">Intelligent tools. Meaningful experiences.<br />Technology that moves you forward.</p>
       <div className="hero-buttons"><Button size="lg" className="rounded-full" asChild><Link to="/products">Explore the suite <ArrowUpRight /></Link></Button><Button variant="ghost" size="lg" asChild><Link to="/services">What we build <ArrowRight /></Link></Button></div>
       <div className="hero-proof"><div className="avatar-stack"><img src={profile} alt="Luma community" width={40} height={40} /><span>AH</span><span>YN</span><span>+200</span></div><div><div className="stars">★★★★★</div><small>Trusted by 200+ forward-thinkers</small></div></div>
     </motion.div></div>
-    <span className="scene-label"><span>01 / THE LUMA CORE</span><small>IDEAS IN CONSTANT MOTION</small></span>
+    <span className="scene-label"><span>01 / THE MADLAB CORE</span><small>IDEAS IN CONSTANT MOTION</small></span>
     <div className="hero-bottom wrap"><span><i /> HUMAN IDEAS. DIGITAL POSSIBILITIES.</span><Link to="/profile">Enter your next level <ChevronDown size={15} /></Link><span>SCROLL TO DISCOVER ↓</span></div>
   </section>;
 }
@@ -79,7 +79,7 @@ export function Dashboard() {
       <div className="dashboard-side"><article className="friends-card dark-card"><div className="card-top"><h3>Friends online</h3><span className="online-count">4 online</span></div><div className="friends-row"><div className="avatar-stack"><img src={profile} alt="Rayyan" width={42} height={42} loading="lazy" /><span className="forest-avatar">AH</span><span className="peach-avatar">FN</span><span>YM</span></div><Button variant="ghost" size="icon" onClick={() => setFriends(true)} aria-label="View online friends"><ArrowUpRight /></Button></div></article>
         <article className="task-card"><span className="tiny-label">YOUR NEXT CHALLENGE</span><div className="task-title"><h3>Complete<br />new tasks.</h3><ArrowUpRight size={26} /></div><p>{completed ? '+150 XP earned · Level 13 unlocked' : 'Build a workflow. Earn 150 XP.'}</p><Button onClick={() => setCompleted(!completed)} variant="secondary" className="task-button">{completed ? <><Check /> Challenge completed</> : <>Accept challenge <ArrowRight /></>}</Button></article></div>
     </div>
-    <Dialog open={friends} onOpenChange={setFriends}><DialogContent><DialogTitle>Friends online</DialogTitle><DialogDescription>Luma community · demo members</DialogDescription>{['Ahmed · Building with Falcon', 'Fatima · Exploring the product suite', 'Yusuf · Learning Kotlin', 'Aisha · Automating a workflow'].map(f => <div className="friend-entry" key={f}><Users size={18} /><span>{f}</span><i className="live-dot" /></div>)}</DialogContent></Dialog>
+    <Dialog open={friends} onOpenChange={setFriends}><DialogContent><DialogTitle>Friends online</DialogTitle><DialogDescription>Madlab community · demo members</DialogDescription>{['Ahmed · Building with Falcon', 'Fatima · Exploring the product suite', 'Yusuf · Learning Kotlin', 'Aisha · Automating a workflow'].map(f => <div className="friend-entry" key={f}><Users size={18} /><span>{f}</span><i className="live-dot" /></div>)}</DialogContent></Dialog>
   </div></section>;
 }
 
@@ -125,7 +125,7 @@ export function Testimonials() {
 }
 
 export function PricingSection() {
-  return <section className="section pricing-section"><div className="wrap pricing-layout"><div><span className="eyebrow"><i /> ONE BUNDLE. EVERY POSSIBILITY.</span><h2 className="script-heading">Your next chapter,<br />all included.</h2><p>All Luma Lab products. One simple price.<br />More time building, less time choosing.</p><div className="bundle-features">{['All Luma Lab digital products', 'Lifetime product updates', 'Priority support', 'One-time payment. No subscription.'].map(f => <span key={f}><Check size={17} />{f}</span>)}</div><small className="pricing-disclaimer">Custom services, deployment, and third-party fees excluded.</small></div><div className="bundle-price"><span className="pill"><Sparkles size={14} /> THE COMPLETE COLLECTION</span><div><strong>$500</strong><span>USD · ONE TIME</span></div><Button asChild size="lg" className="rounded-full"><Link to="/contact" search={{ product: 'All Luma Lab Products — $500 bundle' }}>Get the complete bundle <ArrowUpRight /></Link></Button><small>A lifetime of possibilities starts here.</small></div></div></section>;
+  return <section className="section pricing-section"><div className="wrap pricing-layout"><div><span className="eyebrow"><i /> ONE BUNDLE. EVERY POSSIBILITY.</span><h2 className="script-heading">Your next chapter,<br />all included.</h2><p>All Madlab products. One simple price.<br />More time building, less time choosing.</p><div className="bundle-features">{['All Madlab digital products', 'Lifetime product updates', 'Priority support', 'One-time payment. No subscription.'].map(f => <span key={f}><Check size={17} />{f}</span>)}</div><small className="pricing-disclaimer">Custom services, deployment, and third-party fees excluded.</small></div><div className="bundle-price"><span className="pill"><Sparkles size={14} /> THE COMPLETE COLLECTION</span><div><strong>$500</strong><span>USD · ONE TIME</span></div><Button asChild size="lg" className="rounded-full"><Link to="/contact" search={{ product: 'All Madlab Products — $500 bundle' }}>Get the complete bundle <ArrowUpRight /></Link></Button><small>A lifetime of possibilities starts here.</small></div></div></section>;
 }
 
 export function TermsSection() {
@@ -147,7 +147,7 @@ export function ContactSection({ product = '' }: { product?: string }) {
 }
 
 export function NewsSection() {
-  return <section className="section"><div className="wrap"><Heading eyebrow="FROM THE STUDIO" title="The next chapter." description="Product spotlights and ideas from the Luma ecosystem." /><div className="services-grid">{[{ title: 'Meet your everyday AI companions', body: 'Falcon brings automation to your desktop. Jarvis makes mobile workflows feel effortless.', icon: Bot }, { title: 'Native Android, built with intention', body: 'Discover why Kotlin is at the center of our mobile development practice.', icon: Smartphone }, { title: 'One collection. Endless possibilities.', body: 'Explore our complete $500 product bundle with lifetime updates and priority support.', icon: Sparkles }].map(n => <article className="service-card" key={n.title}><span className="service-icon"><n.icon /></span><h3>{n.title}</h3><p>{n.body}</p><Button asChild variant="link"><Link to={n.icon === Smartphone ? '/services' : '/products'}>Explore <ArrowUpRight /></Link></Button></article>)}</div></div></section>;
+  return <section className="section"><div className="wrap"><Heading eyebrow="FROM THE STUDIO" title="The next chapter." description="Product spotlights and ideas from the Madlab ecosystem." /><div className="services-grid">{[{ title: 'Meet your everyday AI companions', body: 'Falcon brings automation to your desktop. Jarvis makes mobile workflows feel effortless.', icon: Bot }, { title: 'Native Android, built with intention', body: 'Discover why Kotlin is at the center of our mobile development practice.', icon: Smartphone }, { title: 'One collection. Endless possibilities.', body: 'Explore our complete $500 product bundle with lifetime updates and priority support.', icon: Sparkles }].map(n => <article className="service-card" key={n.title}><span className="service-icon"><n.icon /></span><h3>{n.title}</h3><p>{n.body}</p><Button asChild variant="link"><Link to={n.icon === Smartphone ? '/services' : '/products'}>Explore <ArrowUpRight /></Link></Button></article>)}</div></div></section>;
 }
 
 export function HomePage() {
