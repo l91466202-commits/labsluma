@@ -53,7 +53,7 @@ function Sculpture({ miniature = false }: { miniature?: boolean }) {
         <torusKnotGeometry args={[1.42, 0.39, 160, 24, 2, 3]} />
         <meshPhysicalMaterial color={palette.green} metalness={0.62} roughness={0.14} clearcoat={1} clearcoatRoughness={0.08} />
       </mesh>
-      <mesh rotation={[0, 0.6, 0.2]} scale={1.08}>
+      <mesh ref={ring} rotation={[0, 0.6, 0.2]} scale={1.08}>
         <torusGeometry args={[2.18, 0.065, 12, 100]} />
         <meshStandardMaterial color={palette.chrome} metalness={1} roughness={0.1} />
       </mesh>

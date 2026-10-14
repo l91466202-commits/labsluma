@@ -15,8 +15,8 @@ export function Visual({ miniature = false }: { miniature?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const nav = navigator as Navigator & { deviceMemory?: number };
-    const lowEnd = (nav.deviceMemory !== undefined && nav.deviceMemory <= 4) || (navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 2);
-    setEnabled(!lowEnd && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !window.matchMedia('(max-width: 640px)').matches);
+    const lowEnd = (nav.deviceMemory !== undefined && nav.deviceMemory <= 2) || (navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 2);
+    setEnabled(!lowEnd && !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { rootMargin: '150px' });
     if (ref.current) observer.observe(ref.current);
     return () => observer.disconnect();
