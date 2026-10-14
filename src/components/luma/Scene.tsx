@@ -9,6 +9,7 @@ import font from '@/assets/luma-typeface.asset.json';
 function Sculpture({ miniature = false }: { miniature?: boolean }) {
   const group = useRef<Group>(null);
   const knot = useRef<Mesh>(null);
+  const ring = useRef<Mesh>(null);
   const particles = useRef<Points>(null);
   const scroll = useRef({ value: 0 });
   const palette = useMemo(() => {
@@ -39,7 +40,11 @@ function Sculpture({ miniature = false }: { miniature?: boolean }) {
     group.current.position.y = Math.sin(t * 0.65) * 0.12;
     const scale = 1 - scroll.current.value * 0.25;
     group.current.scale.setScalar(scale);
-    knot.current.rotation.z += dt * (miniature ? 0.5 : 0.1);
+    const speed = miniature ? 0.85 : 0.5;
+    knot.current.rotation.y += dt * speed;
+    knot.current.rotation.x += dt * speed * 0.38;
+    knot.current.rotation.z += dt * speed * 0.16;
+    if (ring.current) ring.current.rotation.z -= dt * speed * 0.55;
     if (particles.current) particles.current.rotation.z += dt * 0.008;
   });
   return <>
