@@ -9,3 +9,6 @@
 - [x] Create name-inspired medium-sized logos while preserving product colors.
 - [x] Add standard $300 and custom 3D $500 web development with languages listed.
 - [x] Verify product details, enquiries, and page rendering.
+# Product marquee
+- [x] Add billboard-style scrolling strip of all products under the product grid.
+- [x] Verify desktop and mobile: 10 chips scroll, tap opens product dialog, zero errors.
