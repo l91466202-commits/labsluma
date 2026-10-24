@@ -1,62 +1,116 @@
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Environment, Lightformer, Text3D, Center } from '@react-three/drei';
 import { Suspense, useEffect, useMemo, useRef } from 'react';
-import { Group, IcosahedronGeometry, Mesh, Points, MathUtils, type PointsMaterial } from 'three';
+import { Group, Mesh, Points, MathUtils, SphereGeometry, Vector3, Quaternion, type MeshBasicMaterial, type MeshStandardMaterial } from 'three';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import font from '@/assets/luma-typeface.asset.json';
 
 type Palette = { green: string; chrome: string; forest: string };
+type V3 = [number, number, number];
 
-function Brain({ palette }: { palette: Palette }) {
-  const shell = useRef<Group>(null);
-  const neurons = useRef<Points>(null);
-  const hemis = useMemo(() => {
-    const make = (sign: number) => {
-      const geo = new IcosahedronGeometry(1, 3);
-      const pos = geo.attributes.position;
-      for (let i = 0; i < pos.count; i++) {
-        const x = pos.getX(i);
-        const y = pos.getY(i);
-        const z = pos.getZ(i);
-        const fold = 1 + 0.13 * Math.sin(x * 8 + z * 5) * Math.cos(y * 7 + sign * x * 4);
-        pos.setXYZ(i, x * 1.06 * fold + sign * 0.3, y * 0.72 * fold, z * 1.02 * fold);
-      }
-      geo.computeVertexNormals();
-      return geo;
-    };
-    return [make(1), make(-1)];
-  }, []);
-  const nodePositions = useMemo(() => {
-    const data = new Float32Array(84 * 3);
-    for (let i = 0; i < 84; i++) {
-      const a = Math.acos(1 - (2 * (i + 0.5)) / 84);
-      const b = Math.PI * (1 + Math.sqrt(5)) * i;
-      data[i * 3] = Math.cos(b) * Math.sin(a) * 2.05;
-      data[i * 3 + 1] = Math.sin(a) * 1.45;
-      data[i * 3 + 2] = Math.sin(b) * Math.sin(a) * 1.9;
+const STEEL = '#c7cdd5';
+
+const TRACES: V3[][] = [
+  [[1.28, 0.42, 0], [1.72, 0.42, 0], [1.72, 0.92, 0]],
+  [[1.28, -0.18, 0], [1.92, -0.18, 0]],
+  [[1.28, -0.62, 0], [1.62, -0.62, 0], [1.62, -1.05, 0]],
+  [[0.92, 0.66, 0], [0.92, 1.02, 0]],
+  [[0.92, -0.66, 0], [0.92, -1.02, 0]],
+];
+
+const NODES: V3[] = [
+  [1.72, 0.92, 0], [1.92, -0.18, 0], [1.62, -1.05, 0], [0.92, 1.02, 0], [0.92, -1.02, 0],
+];
+
+function alongPath(path: V3[], u: number, out: Vector3) {
+  let total = 0;
+  const segs: number[] = [];
+  for (let i = 1; i < path.length; i++) {
+    const l = new Vector3(...path[i]).distanceTo(new Vector3(...path[i - 1]));
+    segs.push(l);
+    total += l;
+  }
+  let d = Math.min(Math.max(u, 0), 1) * total;
+  for (let i = 0; i < segs.length; i++) {
+    if (d <= segs[i] || i === segs.length - 1) {
+      out.copy(new Vector3(...path[i])).lerp(new Vector3(...path[i + 1]), segs[i] === 0 ? 0 : d / segs[i]);
+      return;
     }
-    return data;
+    d -= segs[i];
+  }
+}
+
+function Seg({ a, b }: { a: V3; b: V3 }) {
+  const { pos, quat, len } = useMemo(() => {
+    const av = new Vector3(...a);
+    const bv = new Vector3(...b);
+    const dir = bv.clone().sub(av);
+    const len = dir.length();
+    const quat = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), dir.normalize());
+    return { pos: av.lerp(bv, 0.5), quat, len };
+  }, [a, b]);
+  return <mesh position={pos} quaternion={quat}>
+    <cylinderGeometry args={[0.026, 0.026, len, 6]} />
+    <meshStandardMaterial color={STEEL} metalness={1} roughness={0.28} />
+  </mesh>;
+}
+
+function BrainCircuit({ palette }: { palette: Palette }) {
+  const emblem = useRef<Group>(null);
+  const glows = useRef<Array<MeshStandardMaterial | null>>([]);
+  const pulses = useRef<Array<Mesh | null>>([]);
+  const hemi = useMemo(() => {
+    const geo = new SphereGeometry(1.2, 44, 30, Math.PI * 1.5, Math.PI);
+    const pos = geo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i);
+      const y = pos.getY(i);
+      const z = pos.getZ(i);
+      const fold = 1 + 0.075 * Math.sin(6 * x + 4 * z) * Math.sin(5 * y + 3 * x) + 0.045 * Math.sin(9 * y + 7 * z);
+      pos.setXYZ(i, x * fold, y * 0.9 * fold, z * 1.2 * fold);
+    }
+    geo.computeVertexNormals();
+    return geo;
   }, []);
-  useFrame(({ clock }, rawDelta) => {
-    const dt = Math.min(rawDelta, 0.05);
+  useFrame(({ clock }) => {
     const t = clock.getElapsedTime();
-    if (shell.current) {
-      shell.current.rotation.y += dt * 0.07;
-      shell.current.rotation.z = Math.sin(t * 0.4) * 0.03;
+    if (emblem.current) {
+      emblem.current.rotation.y = Math.sin(t * 0.25) * 0.5;
+      emblem.current.rotation.x = Math.sin(t * 0.19) * 0.12;
+      emblem.current.position.y = Math.sin(t * 0.6) * 0.06;
     }
-    if (neurons.current) (neurons.current.material as PointsMaterial).opacity = 0.55 + Math.sin(t * 2.2) * 0.3;
+    glows.current.forEach((m, i) => { if (m) m.emissiveIntensity = 1.3 + Math.sin(t * 2.4 + i * 1.35) * 1.0; });
+    const tmp = new Vector3();
+    pulses.current.forEach((mesh, i) => {
+      if (!mesh) return;
+      const u = (t * 0.32 + i * 0.21) % 1;
+      alongPath(TRACES[i % TRACES.length], u, tmp);
+      mesh.position.copy(tmp);
+      (mesh.material as MeshBasicMaterial).opacity = Math.sin(Math.PI * u) * 0.95;
+    });
   });
-  return <group ref={shell}>
-    {hemis.map((geo, i) => (
-      <mesh key={i} geometry={geo} scale={1.55}>
-        <meshBasicMaterial color={palette.green} wireframe transparent opacity={0.14} />
-      </mesh>
-    ))}
-    <points ref={neurons}>
-      <bufferGeometry><bufferAttribute attach="attributes-position" args={[nodePositions, 3]} /></bufferGeometry>
-      <pointsMaterial color={palette.green} size={0.05} transparent opacity={0.6} sizeAttenuation />
-    </points>
+  return <group ref={emblem} scale={0.95}>
+    <mesh geometry={hemi}>
+      <meshBasicMaterial color={STEEL} wireframe transparent opacity={0.34} />
+    </mesh>
+    <mesh position={[1.0, 0, 0]}>
+      <boxGeometry args={[0.52, 1.34, 0.18]} />
+      <meshStandardMaterial color={STEEL} metalness={1} roughness={0.22} />
+    </mesh>
+    <mesh position={[1.0, 0, 0.02]}>
+      <boxGeometry args={[0.34, 1.14, 0.2]} />
+      <meshStandardMaterial color="#0c140e" metalness={0.4} roughness={0.55} emissive={palette.green} emissiveIntensity={0.3} />
+    </mesh>
+    {TRACES.flatMap((path, i) => path.slice(1).map((b, j) => <Seg key={`${i}-${j}`} a={path[j]} b={b} />))}
+    {NODES.map((p, i) => <group key={i} position={p}>
+      <mesh><sphereGeometry args={[0.07, 16, 16]} /><meshStandardMaterial color={STEEL} metalness={1} roughness={0.24} /></mesh>
+      <mesh><sphereGeometry args={[0.036, 12, 12]} /><meshStandardMaterial color={palette.green} emissive={palette.green} emissiveIntensity={1.2} ref={m => { glows.current[i] = m ? m.material as MeshStandardMaterial : null; }} /></mesh>
+    </group>)}
+    {TRACES.map((path, i) => <mesh key={`pulse-${i}`} ref={m => { pulses.current[i] = m; }}>
+      <sphereGeometry args={[0.05, 10, 10]} />
+      <meshBasicMaterial color={palette.green} transparent opacity={0.9} />
+    </mesh>)}
   </group>;
 }
 
