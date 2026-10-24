@@ -104,7 +104,7 @@ function Sculpture({ miniature = false }: { miniature?: boolean }) {
   return <>
     <group ref={group} rotation={[0.3, 0, -0.2]}>
       <Brain palette={palette} />
-      <group scale={0.62}>
+      <group scale={0.52}>
         <mesh ref={knot}>
           <torusKnotGeometry args={[1.42, 0.39, 160, 24, 2, 3]} />
           <meshPhysicalMaterial color={palette.green} metalness={0.62} roughness={0.14} clearcoat={1} clearcoatRoughness={0.08} />
