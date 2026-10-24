@@ -1,7 +1,7 @@
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Environment, Lightformer, Text3D, Center } from '@react-three/drei';
 import { Suspense, useEffect, useMemo, useRef } from 'react';
-import { Group, Mesh, Points, MathUtils } from 'three';
+import { Group, IcosahedronGeometry, Mesh, Points, MathUtils, type PointsMaterial } from 'three';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import font from '@/assets/luma-typeface.asset.json';
