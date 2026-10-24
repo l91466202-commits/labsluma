@@ -105,7 +105,7 @@ function BrainCircuit({ palette }: { palette: Palette }) {
     {TRACES.flatMap((path, i) => path.slice(1).map((b, j) => <Seg key={`${i}-${j}`} a={path[j]} b={b} />))}
     {NODES.map((p, i) => <group key={i} position={p}>
       <mesh><sphereGeometry args={[0.07, 16, 16]} /><meshStandardMaterial color={STEEL} metalness={1} roughness={0.24} /></mesh>
-      <mesh><sphereGeometry args={[0.036, 12, 12]} /><meshStandardMaterial color={palette.green} emissive={palette.green} emissiveIntensity={1.2} ref={m => { glows.current[i] = m ? m.material as MeshStandardMaterial : null; }} /></mesh>
+      <mesh ref={m => { glows.current[i] = m ? m.material as MeshStandardMaterial : null; }}><sphereGeometry args={[0.036, 12, 12]} /><meshStandardMaterial color={palette.green} emissive={palette.green} emissiveIntensity={1.2} /></mesh>
     </group>)}
     {TRACES.map((path, i) => <mesh key={`pulse-${i}`} ref={m => { pulses.current[i] = m; }}>
       <sphereGeometry args={[0.05, 10, 10]} />
@@ -157,13 +157,13 @@ function Sculpture({ miniature = false }: { miniature?: boolean }) {
   });
   return <>
     <group ref={group} rotation={[0.3, 0, -0.2]}>
-      <Brain palette={palette} />
-      <group scale={0.52}>
+      <BrainCircuit palette={palette} />
+      <group position={[-0.28, 0, 0]} scale={0.4}>
         <mesh ref={knot}>
           <torusKnotGeometry args={[1.42, 0.39, 160, 24, 2, 3]} />
           <meshPhysicalMaterial color={palette.green} metalness={0.62} roughness={0.14} clearcoat={1} clearcoatRoughness={0.08} />
         </mesh>
-        <mesh ref={ring} rotation={[0, 0.6, 0.2]} scale={1.08}>
+        <mesh ref={ring} rotation={[0, 0.6, 0.2]} scale={0.85}>
           <torusGeometry args={[2.18, 0.065, 12, 100]} />
           <meshStandardMaterial color={palette.chrome} metalness={1} roughness={0.1} />
         </mesh>
