@@ -6,6 +6,60 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import font from '@/assets/luma-typeface.asset.json';
 
+type Palette = { green: string; chrome: string; forest: string };
+
+function Brain({ palette }: { palette: Palette }) {
+  const shell = useRef<Group>(null);
+  const neurons = useRef<Points>(null);
+  const hemis = useMemo(() => {
+    const make = (sign: number) => {
+      const geo = new IcosahedronGeometry(1, 3);
+      const pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i);
+        const y = pos.getY(i);
+        const z = pos.getZ(i);
+        const fold = 1 + 0.13 * Math.sin(x * 8 + z * 5) * Math.cos(y * 7 + sign * x * 4);
+        pos.setXYZ(i, x * 1.06 * fold + sign * 0.3, y * 0.72 * fold, z * 1.02 * fold);
+      }
+      geo.computeVertexNormals();
+      return geo;
+    };
+    return [make(1), make(-1)];
+  }, []);
+  const nodePositions = useMemo(() => {
+    const data = new Float32Array(84 * 3);
+    for (let i = 0; i < 84; i++) {
+      const a = Math.acos(1 - (2 * (i + 0.5)) / 84);
+      const b = Math.PI * (1 + Math.sqrt(5)) * i;
+      data[i * 3] = Math.cos(b) * Math.sin(a) * 2.05;
+      data[i * 3 + 1] = Math.sin(a) * 1.45;
+      data[i * 3 + 2] = Math.sin(b) * Math.sin(a) * 1.9;
+    }
+    return data;
+  }, []);
+  useFrame(({ clock }, rawDelta) => {
+    const dt = Math.min(rawDelta, 0.05);
+    const t = clock.getElapsedTime();
+    if (shell.current) {
+      shell.current.rotation.y += dt * 0.07;
+      shell.current.rotation.z = Math.sin(t * 0.4) * 0.03;
+    }
+    if (neurons.current) (neurons.current.material as PointsMaterial).opacity = 0.55 + Math.sin(t * 2.2) * 0.3;
+  });
+  return <group ref={shell}>
+    {hemis.map((geo, i) => (
+      <mesh key={i} geometry={geo} scale={1.55}>
+        <meshBasicMaterial color={palette.green} wireframe transparent opacity={0.14} />
+      </mesh>
+    ))}
+    <points ref={neurons}>
+      <bufferGeometry><bufferAttribute attach="attributes-position" args={[nodePositions, 3]} /></bufferGeometry>
+      <pointsMaterial color={palette.green} size={0.05} transparent opacity={0.6} sizeAttenuation />
+    </points>
+  </group>;
+}
+
 function Sculpture({ miniature = false }: { miniature?: boolean }) {
   const group = useRef<Group>(null);
   const knot = useRef<Mesh>(null);
