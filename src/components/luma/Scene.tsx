@@ -103,18 +103,21 @@ function Sculpture({ miniature = false }: { miniature?: boolean }) {
   });
   return <>
     <group ref={group} rotation={[0.3, 0, -0.2]}>
-      <mesh ref={knot}>
-        <torusKnotGeometry args={[1.42, 0.39, 160, 24, 2, 3]} />
-        <meshPhysicalMaterial color={palette.green} metalness={0.62} roughness={0.14} clearcoat={1} clearcoatRoughness={0.08} />
-      </mesh>
-      <mesh ref={ring} rotation={[0, 0.6, 0.2]} scale={1.08}>
-        <torusGeometry args={[2.18, 0.065, 12, 100]} />
-        <meshStandardMaterial color={palette.chrome} metalness={1} roughness={0.1} />
-      </mesh>
-      <mesh position={[1.65, 1.3, 0.6]}>
-        <sphereGeometry args={[0.21, 24, 24]} />
-        <meshStandardMaterial color={palette.chrome} metalness={1} roughness={0.1} />
-      </mesh>
+      <Brain palette={palette} />
+      <group scale={0.62}>
+        <mesh ref={knot}>
+          <torusKnotGeometry args={[1.42, 0.39, 160, 24, 2, 3]} />
+          <meshPhysicalMaterial color={palette.green} metalness={0.62} roughness={0.14} clearcoat={1} clearcoatRoughness={0.08} />
+        </mesh>
+        <mesh ref={ring} rotation={[0, 0.6, 0.2]} scale={1.08}>
+          <torusGeometry args={[2.18, 0.065, 12, 100]} />
+          <meshStandardMaterial color={palette.chrome} metalness={1} roughness={0.1} />
+        </mesh>
+        <mesh position={[1.65, 1.3, 0.6]}>
+          <sphereGeometry args={[0.21, 24, 24]} />
+          <meshStandardMaterial color={palette.chrome} metalness={1} roughness={0.1} />
+        </mesh>
+      </group>
     </group>
     {!miniature && <>
       <points ref={particles}>
