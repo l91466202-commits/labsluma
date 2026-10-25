@@ -1,5 +1,5 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
-import knot from '@/assets/product-nex.jpg';
+import emblem from '@/assets/brain-emblem.jpg';
 
 const Scene = lazy(() => import('./Scene'));
 
@@ -21,7 +21,7 @@ export function Visual({ miniature = false }: { miniature?: boolean }) {
     if (ref.current) observer.observe(ref.current);
     return () => observer.disconnect();
   }, []);
-  const fallback = <img className="scene-fallback" src={knot} alt="Green glass and chrome interlocking sculpture" width={1024} height={1024} />;
+  const fallback = <img className="scene-fallback" src={emblem} alt="Steel silver brain and circuit emblem of Madlab" width={1024} height={1024} />;
   return <div ref={ref} className={miniature ? 'mini-scene' : 'hero-scene'}>
     {enabled && visible ? <SceneBoundary fallback={fallback}><Suspense fallback={fallback}><Scene miniature={miniature} /></Suspense></SceneBoundary> : fallback}
   </div>;
