@@ -1,5 +1,5 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
-import knot from '@/assets/product-nex.jpg';
+import emblem from '@/assets/brain-emblem.jpg';
 
 const Scene = lazy(() => import('./Scene'));
 
