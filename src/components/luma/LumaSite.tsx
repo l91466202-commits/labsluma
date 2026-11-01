@@ -83,6 +83,9 @@ export function Dashboard() {
   </div></section>;
 }
 
+const marqueePairs: SuiteProduct[][] = [];
+for (let i = 0; i < suite.length; i += 2) marqueePairs.push(suite.slice(i, i + 2));
+
 export function ProductSuite() {
   const [filter, setFilter] = useState('All products');
   const [selected, setSelected] = useState<SuiteProduct | null>(null);
