@@ -23,13 +23,13 @@ export const suite = [
     features: ['Custom page design', 'Mobile-friendly layouts', 'Accessible interfaces', 'Hosting and deployment excluded'],
   },
   {
-    name: 'Web Development — Custom 3D', category: 'Web Development', image: web3d,
+    name: 'Web Development — Custom', category: 'Web Development', image: web3d,
     offer: 500, real: 500, badge: '', icon: '', reviews: '', rating: 5,
-    platform: 'Web', kind: 'Interactive 3D website', service: true,
-    description: 'A custom website with interactive 3D visuals, tailored animation, and a distinctive experience built around your brand.',
+    platform: 'Web', kind: 'Custom website', service: true,
+    description: 'A custom website with interactive visuals, tailored animation, and a distinctive experience built around your brand.',
     languages: ['HTML', 'CSS', 'JavaScript', 'TypeScript'],
     technologies: ['React', 'TanStack Start', 'Tailwind CSS', 'Three.js', 'React Three Fiber', 'GSAP'],
-    features: ['Custom 3D scenes and interactions', 'Tailored animations', 'Mobile-friendly layouts', 'Reduced-motion and static fallbacks', 'Hosting and deployment excluded'],
+    features: ['Custom scenes and interactions', 'Tailored animations', 'Mobile-friendly layouts', 'Reduced-motion and static fallbacks', 'Hosting and deployment excluded'],
   },
 ];
 export type SuiteProduct = typeof suite[number];
