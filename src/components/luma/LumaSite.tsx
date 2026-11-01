@@ -83,6 +83,9 @@ export function Dashboard() {
   </div></section>;
 }
 
+const marqueePairs: SuiteProduct[][] = [];
+for (let i = 0; i < suite.length; i += 2) marqueePairs.push(suite.slice(i, i + 2));
+
 export function ProductSuite() {
   const [filter, setFilter] = useState('All products');
   const [selected, setSelected] = useState<SuiteProduct | null>(null);
@@ -98,14 +101,17 @@ export function ProductSuite() {
     </article>)}</div>
     {filtered.length > 3 && <div className="view-all"><Button variant="outline" className="rounded-full" onClick={() => setAll(!all)}>{all ? 'Show featured products' : 'View all products'} <ArrowUpRight /></Button></div>}
     <div className="product-marquee" aria-label="Full product lineup">
-      <span className="marquee-label">THE FULL LINEUP · TAP ANY NAME</span>
+      <span className="marquee-label">THE FULL LINEUP · TWO PRODUCTS PER SLOT · TAP FOR DETAILS</span>
       <div className="marquee-viewport">
         <div className="marquee-track">{[0, 1].map(group => <div className="marquee-group" key={group} aria-hidden={group === 1}>
-          {suite.map(p => <button type="button" className="marquee-item" key={p.name} tabIndex={group === 0 ? 0 : -1} onClick={() => setSelected(p)}>
-            <img src={p.image} alt="" width={512} height={512} loading="lazy" />
-            <span>{p.name}</span>
-            <strong>${p.offer}</strong>
-          </button>)}
+          {marqueePairs.map((pair, idx) => <div className="marquee-item" key={idx}>
+            {pair.map(p => <button type="button" className="marquee-product" key={p.name} tabIndex={group === 0 ? 0 : -1} onClick={() => setSelected(p)}>
+              <img src={p.image} alt="" width={512} height={512} loading="lazy" />
+              <span className="marquee-name">{p.name}<small>{p.kind}</small></span>
+              <strong>${p.offer}</strong>
+              <em>{p.description}</em>
+            </button>)}
+          </div>)}
         </div>)}</div>
       </div>
     </div>
