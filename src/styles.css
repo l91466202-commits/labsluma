@@ -302,3 +302,20 @@ main { animation:page-in .7s cubic-bezier(.22,1,.36,1) both; }
 .product-card,.service-card,.review-card { transition:transform .5s cubic-bezier(.22,1,.36,1), box-shadow .5s ease, border-color .4s ease; }
 .product-card:hover,.service-card:hover,.review-card:hover { transform:translateY(-6px); box-shadow:0 20px 40px -20px color-mix(in srgb,var(--primary) 45%,transparent); }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+
+/* EULA gate */
+.eula-overlay { position:fixed; inset:0; z-index:9999; display:grid; place-items:center; padding:20px; background:color-mix(in srgb,#050505 78%,transparent); backdrop-filter:blur(7px); animation:eula-fade .3s ease; }
+.eula-modal { width:min(640px,100%); max-height:min(86svh,780px); display:flex; flex-direction:column; gap:13px; background:#fff; color:var(--ink); border-radius:18px; padding:26px 26px 20px; box-shadow:0 40px 90px -20px rgba(0,0,0,.75); animation:eula-pop .35s cubic-bezier(.22,1,.36,1); }
+.eula-brand { font-family:'Allura',cursive; font-size:31px; line-height:1.1; color:#141712; }
+.eula-brand span { color:var(--primary); }
+.eula-modal h2 { font-size:15px; font-weight:700; letter-spacing:.02em; text-transform:uppercase; color:#141712; margin:0; }
+.eula-body { overflow-y:auto; min-height:0; padding-right:14px; display:grid; gap:13px; align-content:start; font-size:12.5px; line-height:1.65; color:#3b4036; scrollbar-width:thin; }
+.eula-body p { margin:0; }
+.eula-section h3 { font-size:11px; font-weight:700; letter-spacing:.05em; color:#141712; margin:0 0 3px; }
+.eula-closing { font-weight:700; color:#141712; font-size:11.5px; }
+.eula-denied-text { font-size:13px; color:#3b4036; margin:0; }
+.eula-actions { display:flex; gap:10px; justify-content:flex-end; align-items:center; padding-top:12px; border-top:1px solid #e7e9e2; }
+.eula-accept { background:var(--primary); color:var(--primary-foreground); }
+.eula-accept:hover { background:color-mix(in srgb,var(--primary) 88%,#000); }
+@keyframes eula-fade { from { opacity:0; } }
+@keyframes eula-pop { from { opacity:0; transform:translateY(14px) scale(.97); } }
