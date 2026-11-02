@@ -216,7 +216,7 @@ export const reviews: Review[] = [
 ];
 
 export const stats = [
-  { value: 200, suffix: "+", label: "Clients Served Worldwide" },
+  { value: 181, suffix: "+", label: "Clients Served Worldwide" },
   { value: 20, suffix: "+", label: "Digital Products Launched" },
   { value: 3000, suffix: "+", label: "Modules in Nex Society" },
   { value: 98, suffix: "%", label: "Client Satisfaction Rate" },
