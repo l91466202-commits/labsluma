@@ -14,6 +14,6 @@
 - [x] Verify desktop and mobile: 10 chips scroll, tap opens product dialog, zero errors.
 
 # EULA gate & client count
-- [ ] Centered white EULA popup gates the whole site until accepted.
-- [ ] Clients served figure updated to 181 across hero, testimonials and stats.
-- [ ] Verify gate flow (accept/decline/returning visitor) and page rendering.
+- [x] Centered white EULA popup gates the whole site until accepted.
+- [x] Clients served figure updated to 181 across hero, testimonials and stats.
+- [x] Verify gate flow (accept/decline/returning visitor) and page rendering.
