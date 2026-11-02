@@ -50,6 +50,7 @@ export function EulaGate() {
   if (gate === 'checking' || gate === 'open') return null;
   function accept() {
     try { localStorage.setItem(EULA_KEY, 'true'); } catch { /* storage unavailable */ }
+    document.documentElement.removeAttribute('data-eula');
     setGate('open');
   }
   return <div className="eula-overlay" role="dialog" aria-modal="true" aria-labelledby="eula-title">

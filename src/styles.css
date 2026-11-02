@@ -304,6 +304,7 @@ main { animation:page-in .7s cubic-bezier(.22,1,.36,1) both; }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; } }
 
 /* EULA gate */
+html[data-eula="locked"] .luma-site > *:not(.eula-overlay) { visibility:hidden; }
 .eula-overlay { position:fixed; inset:0; z-index:9999; display:grid; place-items:center; padding:20px; background:color-mix(in srgb,#050505 78%,transparent); backdrop-filter:blur(7px); animation:eula-fade .3s ease; }
 .eula-modal { width:min(640px,100%); max-height:min(86svh,780px); display:flex; flex-direction:column; gap:13px; background:#fff; color:var(--ink); border-radius:18px; padding:26px 26px 20px; box-shadow:0 40px 90px -20px rgba(0,0,0,.75); animation:eula-pop .35s cubic-bezier(.22,1,.36,1); }
 .eula-brand { font-family:'Allura',cursive; font-size:31px; line-height:1.1; color:#141712; }
