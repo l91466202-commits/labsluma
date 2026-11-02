@@ -12,3 +12,8 @@
 # Product marquee
 - [x] Add billboard-style scrolling strip of all products under the product grid.
 - [x] Verify desktop and mobile: 10 chips scroll, tap opens product dialog, zero errors.
+
+# EULA gate & client count
+- [x] Centered white EULA popup gates the whole site until accepted.
+- [x] Clients served figure updated to 181 across hero, testimonials and stats.
+- [x] Verify gate flow (accept/decline/returning visitor) and page rendering.

@@ -20,6 +20,62 @@ export function Brand() {
   return <span className="brand"><span>Madlab<span className="brand-dot">.</span></span><small>A DIVISION OF LUMA LABS INC.</small></span>;
 }
 
+const EULA_KEY = 'madlab-eula-accepted';
+const eulaIntro = 'By downloading, installing, copying, or otherwise using this software tool (the "Software"), You agree to be bound by the terms of this Agreement. If You do not agree to the terms of this Agreement, DO NOT download, install, or use the Software.';
+const eulaSections: [string, string][] = [
+  ['NATURE OF THE SOFTWARE', 'The Software is designed and developed exclusively as a dual-use technical simulation and automated software testing tool. It contains functionalities that simulate malware behavior solely for the purpose of analyzing software resilience, evaluating system vulnerability, and conducting authorized security audits.'],
+  ['LICENSE GRANT', 'The Developer grants You a non-exclusive, non-transferable, revocable license to use the Software solely for educational, research, and authorized security testing purposes, subject to the restrictions set forth in this Agreement.'],
+  ['STRICTLY PROHIBITED USES & USER ELIGIBILITY', 'You explicitly agree and warrant that You will NOT: (a) Use the Software on any computer, server, network, or digital resource that You do not own, or for which You do not possess explicit, written, and lawful permission from the authorized owner. (b) Deploy the Software to cause unauthorized disruption, denial of service, data theft, or any form of digital damage to third-party infrastructure. (c) Use the Software in violation of Section 43, Section 66, or any other provisions of the Indian Information Technology (IT) Act, 2000, or any applicable international cyber laws.'],
+  ['USER LIABILITY & COMPLIANCE', 'You acknowledge that the Software behaves similarly to malware for testing purposes. Therefore, You assume 100% of the legal, financial, and civil responsibility for its deployment. You agree to comply with all local, national, and international laws regarding cybersecurity and unauthorized computer access.'],
+  ['EXCLUSION OF WARRANTIES (AS-IS)', 'The Software is provided to You "AS IS" and with all faults and defects without warranty of any kind. To the maximum extent permitted under applicable law, the Developer expressly disclaims all warranties, whether express, implied, statutory, or otherwise, including all implied warranties of merchantability and fitness for a particular purpose.'],
+  ['LIMITATION OF LIABILITY', 'IN NO EVENT SHALL THE DEVELOPER BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.'],
+  ['INDEMNIFICATION', 'You agree to indemnify, defend, and hold harmless the Developer from and against any and all claims, liabilities, damages, losses, costs, expenses, or fees (including reasonable attorneys\u2019 fees) arising from Your misuse of the Software or Your violation of this Agreement.'],
+  ['TERMINATION', 'This Agreement and Your right to use the Software will terminate automatically and immediately if You fail to comply with any term or condition of this Agreement. Upon termination, You must immediately cease all use of the Software and destroy all copies in Your possession.'],
+];
+const eulaClosing = 'BY PROCEEDING TO DOWNLOAD OR RUN THE SOFTWARE, YOU ACKNOWLEDGE THAT YOU HAVE READ THIS AGREEMENT, UNDERSTAND IT, AND AGREE TO BE BOUND BY ITS TERMS AND CONDITIONS.';
+
+export function EulaGate() {
+  const [gate, setGate] = useState<'checking' | 'locked' | 'denied' | 'open'>('checking');
+  useEffect(() => {
+    let accepted = false;
+    try { accepted = localStorage.getItem(EULA_KEY) === 'true'; } catch { accepted = false; }
+    setGate(accepted ? 'open' : 'locked');
+  }, []);
+  useEffect(() => {
+    if (gate !== 'locked' && gate !== 'denied') return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = previous; };
+  }, [gate]);
+  if (gate === 'checking' || gate === 'open') return null;
+  function accept() {
+    try { localStorage.setItem(EULA_KEY, 'true'); } catch { /* storage unavailable */ }
+    document.documentElement.removeAttribute('data-eula');
+    setGate('open');
+  }
+  return <div className="eula-overlay" role="dialog" aria-modal="true" aria-labelledby="eula-title">
+    <div className="eula-modal">
+      <span className="eula-brand">Madlab<span>.</span></span>
+      {gate === 'denied' ? <>
+        <h2 id="eula-title">Access denied</h2>
+        <p className="eula-denied-text">You must accept the End-User License Agreement to access this website.</p>
+        <div className="eula-actions"><Button className="eula-accept" onClick={accept}>Accept &amp; continue <ArrowRight size={16} /></Button></div>
+      </> : <>
+        <h2 id="eula-title">READ CAREFULLY: This End-User License Agreement</h2>
+        <div className="eula-body">
+          <p>{eulaIntro}</p>
+          {eulaSections.map(([title, text]) => <div className="eula-section" key={title}><h3>• {title}</h3><p>{text}</p></div>)}
+          <p className="eula-closing">{eulaClosing}</p>
+        </div>
+        <div className="eula-actions">
+          <Button variant="secondary" onClick={() => setGate('denied')}>Decline</Button>
+          <Button className="eula-accept" onClick={accept}>Accept &amp; continue <ArrowRight size={16} /></Button>
+        </div>
+      </>}
+    </div>
+  </div>;
+}
+
 export function SiteShell({ children }: { children: ReactNode }) {
   const [menu, setMenu] = useState(false);
   const path = useRouterState({ select: s => s.location.pathname });
@@ -29,6 +85,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
     { label: 'Shop', icon: ShoppingBag, to: '/products' }, { label: 'Profile', icon: UserRound, to: '/profile' },
   ] as const;
   return <div className="luma-site">
+    <EulaGate />
     <header className="site-header"><nav className="header-inner">
       <Link to="/" aria-label="Madlab — a Luma Labs Inc. division"><Brand /></Link>
       <div className="desktop-nav">{navigation.map(n => <Link key={n.to} to={n.to} activeProps={{ className: 'selected' }}>{n.label}</Link>)}</div>
@@ -55,7 +112,7 @@ export function HeroNew() {
       <p className="hero-tagline">We build the future,<br />one line at a time.</p>
       <p className="hero-description">Intelligent tools. Meaningful experiences.<br />Technology that moves you forward.</p>
       <div className="hero-buttons"><Button size="lg" className="rounded-full" asChild><Link to="/products">Explore the suite <ArrowUpRight /></Link></Button><Button variant="ghost" size="lg" asChild><Link to="/services">What we build <ArrowRight /></Link></Button></div>
-      <div className="hero-proof"><div className="avatar-stack"><img src={profile} alt="Madlab community" width={40} height={40} /><span>AH</span><span>YN</span><span>+200</span></div><div><div className="stars">★★★★★</div><small>Trusted by 200+ forward-thinkers</small></div></div>
+      <div className="hero-proof"><div className="avatar-stack"><img src={profile} alt="Madlab community" width={40} height={40} /><span>AH</span><span>YN</span><span>+181</span></div><div><div className="stars">★★★★★</div><small>Trusted by 181+ forward-thinkers</small></div></div>
     </motion.div></div>
     <span className="scene-label"><span>01 / THE MADLAB CORE</span><small>IDEAS IN CONSTANT MOTION</small></span>
     <div className="hero-bottom wrap"><span><i /> HUMAN IDEAS. DIGITAL POSSIBILITIES.</span><Link to="/profile">Enter your next level <ChevronDown size={15} /></Link><span>SCROLL TO DISCOVER ↓</span></div>
@@ -138,7 +195,7 @@ export function WhyUs() {
 
 export function Testimonials() {
   const { ref, visible } = useReveal<HTMLDivElement>();
-  const count = useCounter(200, visible);
+  const count = useCounter(181, visible);
   const [page, setPage] = useState(0);
   return <section className="section reviews-section"><div className="wrap"><Heading eyebrow="GOOD WORDS. REAL CONNECTIONS." title="Built together. Loved worldwide."><div className="client-counter" ref={ref}><strong>{count}+</strong><span>Clients served</span></div></Heading><div className="reviews-grid">{reviews.slice(page * 3, page * 3 + 3).map(r => <article className="review-card" key={r.name}><span className="stars">★★★★★</span><p>“{r.text}”</p><div className="review-person"><span className="initial-avatar">{r.name.split(' ').map(n => n[0]).join('')}</span><div><h3>{r.name}</h3><small>{r.location}</small></div><CircleCheck size={17} /></div></article>)}</div><div className="review-controls">{[0, 1, 2, 3].map(i => <Button key={i} aria-label={`Testimonials page ${i + 1}`} aria-pressed={page === i} variant="ghost" onClick={() => setPage(i)} className={page === i ? 'review-dot selected' : 'review-dot'} />)}</div></div></section>;
 }
