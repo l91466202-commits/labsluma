@@ -17,3 +17,7 @@
 - [x] Centered white EULA popup gates the whole site until accepted.
 - [x] Clients served figure updated to 181 across hero, testimonials and stats.
 - [x] Verify gate flow (accept/decline/returning visitor) and page rendering.
+
+# Particle-brain hero
+- [ ] Replace the chip emblem with an animated silver particle brain and flowing green current.
+- [ ] Match the uploaded orb reference and verify desktop/mobile rendering.
