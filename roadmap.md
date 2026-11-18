@@ -19,5 +19,5 @@
 - [x] Verify gate flow (accept/decline/returning visitor) and page rendering.
 
 # Particle-brain hero
-- [ ] Replace the chip emblem with an animated silver particle brain and flowing green current.
-- [ ] Match the uploaded orb reference and verify desktop/mobile rendering.
+- [x] Replace the procedural animation with a stable, color-graded loop from the uploaded particle-brain reference.
+- [ ] Verify autoplay, loop, and static fallback on desktop/mobile.

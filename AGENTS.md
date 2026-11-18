@@ -15,4 +15,4 @@
 - Treat gamified profile data as an explicitly labeled in-memory demo until real account persistence is requested.
 - Contact forms prepare email drafts and never claim delivery; do not publish an unverified placeholder phone number as a working channel.
 - Keep product-specific logo assets and web service tiers in the shared suite data; product cards and details consume the same entries to keep home and shop consistent.
-- Keep the hero particle brain shader-driven with deterministic, bounded point buffers so its motion stays smooth and affordable on phones.
+- Use the supplied, color-graded looping brain video in the hero instead of a procedural shader, preserving the reference motion and stable colors.
