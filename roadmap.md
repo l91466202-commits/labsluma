@@ -20,4 +20,4 @@
 
 # Particle-brain hero
 - [x] Replace the procedural animation with a stable, color-graded loop from the uploaded particle-brain reference.
-- [ ] Verify autoplay, loop, and static fallback on desktop/mobile.
+- [x] Sharpen and brighten the silver particles, reduce edge softness, and verify playback/fallback on desktop and mobile.
